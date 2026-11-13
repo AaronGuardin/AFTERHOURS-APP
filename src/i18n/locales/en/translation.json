@@ -1,0 +1,12 @@
+{
+  "nav": {
+    "home": "Home",
+    "beats": "Beats",
+    "cart": "Cart"
+  },
+  "common": {
+    "search": "Search",
+    "login": "Login",
+    "signup": "Sign Up"
+  }
+}
