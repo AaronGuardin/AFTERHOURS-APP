@@ -4,7 +4,7 @@ import { RouterProvider } from "react-router";
 import { AppProviders } from "@/app/provider";
 import { router } from "@/app/router";
 import "@/i18n";
-import "@/style/global.css";
+import "@/styles/global.css";
 import "./config/env";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
