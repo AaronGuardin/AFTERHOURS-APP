@@ -15,7 +15,10 @@ export function LoadingState({
       role="status"
       aria-live="polite"
     >
-      <LoaderCircle className="size-5 animate-spin text-primary motion-reduce:animate-none" aria-hidden="true" />
+      <LoaderCircle
+        className="size-5 animate-spin text-primary motion-reduce:animate-none"
+        aria-hidden="true"
+      />
       <span>{label}</span>
     </div>
   );

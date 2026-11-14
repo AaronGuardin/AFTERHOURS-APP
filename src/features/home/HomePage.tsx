@@ -1,4 +1,4 @@
-import { Container } from "../../components/layout/Container";
+import { Container } from "@/components/layout/Container";
 import { toast } from "sonner";
 
 export function HomePage() {
