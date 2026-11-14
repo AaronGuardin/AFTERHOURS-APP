@@ -1,0 +1,136 @@
+# AFTERHOURS — Product and agent specs
+
+## Product summary
+
+AFTERHOURS is a responsive storefront concept for discovering and licensing beats from independent music producers. The experience should feel like a polished, dark, music-first marketplace, with beat discovery and preview at its center.
+
+The current phase is **frontend only**. There is no API or backend yet. Build the interface with local mock data and browser state where useful. Keep data access behind small service or hook boundaries so a future API can replace the mock implementation without rewriting the UI. Do not invent a backend contract or claim that purchases, authentication, uploads, or downloads are real.
+
+## Design reference
+
+Use `design/Desktop.png`, `design/Tablet.png`, and `design/Mobile.png` as the visual source of truth. They show one storefront adapted to desktop, tablet, and mobile.
+
+- Near-black and deep-plum surfaces, white text, muted lavender secondary text, violet-to-magenta accents, and small pink highlights.
+- Inter Variable is already included. Keep typography clear, with large expressive headings and compact metadata.
+- The home page should include a hero search, featured beats, beat discovery/list, genre cards, license options, a producer call to action, footer, and a persistent audio player where the layout permits.
+- Adapt navigation and interactions to the viewport. In particular, use the mobile design's compact navigation, stacked sections, license selector, bottom player, and bottom navigation as references.
+- Use existing artwork in `src/assets/images/` when it fits. Do not replace supplied design assets with unrelated imagery.
+- Preserve accessible contrast, keyboard operation, semantic landmarks, visible focus, and reduced-motion preferences.
+
+## Current product scope
+
+### First frontend milestone
+
+- Complete the responsive home/storefront layout from the design references.
+- Provide sample beats, producers, genres, and license data locally.
+- Make search, genre/filter controls, trending/new arrivals, load-more, favorite, cart, and preview controls behave as clear frontend demonstrations. Persist lightweight user choices in browser storage only when that improves the experience.
+- Implement a shared beat preview player with play/pause and track selection. Use supplied/local audio only if available; otherwise make the preview state explicit and do not simulate sound as if audio were playing.
+- Make license cards/selectors understandable on desktop and mobile.
+- Keep English and Burmese translation support in mind; existing i18n setup and locale files are present.
+- Ensure routes and empty, loading, and error states are coherent even with local data.
+
+### Later, once a backend exists
+
+Authentication, producer accounts, beat uploads, payment/checkout, license issuance, actual downloads, server-backed favorites/cart, and production search/catalog APIs are future integrations. Leave clean integration points, but do not build fake security or payment flows in the frontend milestone.
+
+## Existing technical foundation
+
+- React 19, TypeScript 6, Vite 8, React Router 8.
+- Tailwind CSS 4, shadcn/Radix UI components, Lucide icons, Inter Variable.
+- TanStack Query, Axios, Zod, React Hook Form, Zustand, i18next/react-i18next, and next-themes are already dependencies. Prefer existing tools when they fit; do not add a dependency for a small feature.
+- `@/` aliases to `src/` are configured in Vite and TypeScript.
+- App entry: `src/main.tsx`; providers: `src/app/provider.tsx`; routes: `src/app/router.tsx`; shared styles: `src/styles/global.css`.
+- Feature code is grouped under `src/features/`; shared UI/layout components are under `src/components/`.
+- Existing routes are `/` and `/beats`. The layouts, home, and beats pages are still skeletal. There is a beat query pointing at `/` and marked TODO; do not rely on it as a real service.
+- `src/config/env.ts` currently requires `VITE_API_URL` at startup. For the no-backend phase, avoid making the frontend require an API URL just to run; make the mock-data path work without a server.
+
+## Architecture boundaries
+
+- This repository is the customer-facing marketplace frontend.
+- The admin dashboard will be a separate application with a separate architecture. Do not add admin routes, admin screens, or admin-specific modules to this customer app as a shortcut.
+- Do not decide or introduce the future repository/monorepo arrangement for the admin app unless asked. Keep the customer app's boundaries clean so a separate dashboard can be planned deliberately later.
+- The existing folder structure is intentional. Follow its current feature-based organization and established conventions. Do not move, rename, flatten, or recreate folders to impose a different structure. Propose structural changes first and make them only when the user explicitly requests them.
+- Treat the user's phased implementation checklist as the status source of truth. A dependency being present in `package.json` does not mean the corresponding product infrastructure is complete.
+
+## Frontend foundation checklist
+
+The user reports Phases 1 and 2 finalized. Preserve the supplied check status for Phases 3–5; do not mark work complete without implementation and review.
+
+### Phase 1 — Core Foundation (finalized)
+
+- [x] Project Structure
+- [x] React Router Data Mode
+- [x] Theme System
+- [x] i18n
+- [x] Global Providers
+
+### Phase 2 — Data Infrastructure (finalized)
+
+- [x] TanStack Query
+- [x] API Client
+- [x] Zod
+- [x] React Hook Form
+- [x] Environment Validation
+
+### Phase 3 — UI Infrastructure
+
+- [ ] Responsive Design System
+- [ ] Toast Notifications
+- [ ] Loading States
+- [ ] Error States
+- [ ] Empty States
+- [ ] Reusable UI Components
+
+### Phase 4 — Developer Experience
+
+- [ ] ESLint + Prettier
+- [ ] Path Alias
+- [ ] Vitest
+- [ ] React Testing Library
+- [ ] Playwright
+- [ ] Git Hooks
+
+### Phase 5 — Marketplace Infrastructure
+
+- [ ] Global Audio Player
+- [ ] Search & Filtering
+- [ ] Zustand State Management
+- [ ] Cart State
+- [ ] Favorites
+- [ ] Authentication
+- [ ] Customer / Admin Separation
+
+The checklist's unchecked items are planned work, even if some packages or partial code already exist. Zustand is already listed as a dependency, but its presence alone does not complete the Zustand State Management step. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
+
+## Guidance for AI coding agents
+
+Before changing code:
+
+1. Read this file and `goals.md`, inspect the relevant existing files, and check `git status` so existing user edits are preserved.
+2. Treat the design PNGs as requirements, not a mandate to implement every element at once. State any material assumptions in the handoff.
+3. Keep the work scoped to the requested milestone. Ask only when an unresolved product choice materially changes the implementation; otherwise use the references and document the assumption.
+
+While changing code:
+
+- Reuse the installed stack and existing conventions. Keep components small and feature-focused; avoid speculative abstractions and backend scaffolding.
+- Preserve the established folder structure. Do not reorganize architecture or bring admin dashboard functionality into the customer app.
+- Use typed domain data and local fixtures for frontend-only behavior. Clearly label demo-only behavior in code where it could be mistaken for a real transaction or service.
+- Keep visual changes aligned with the desktop, tablet, and mobile references. Check responsive behavior and accessible interaction states when asked to verify.
+- Do not expose secrets or add credentials. Never put private keys or trusted payment/auth logic in client code.
+- Do not overwrite unrelated or uncommitted work. Avoid destructive Git operations.
+
+When handing work back:
+
+- Summarize the files and behavior changed, assumptions, and known limitations.
+- Report checks actually run and their result. Do not claim checks that were not run.
+- Do not add tests or run them unless the user asks. The project's available checks are `npm run build` and `npm run lint`.
+
+## Product decisions still open
+
+- Is the marketplace primarily for beat buyers, producers, or both?
+- Which actions should be fully interactive in the first demo (cart, favorites, audio preview, search/filter)?
+- Are the displayed beat/license prices and usage limits fixed product requirements or illustrative design content?
+- Should the player and mobile bottom navigation remain visible across all routes?
+- What audio preview files and final brand assets are available?
+
+Until answered, use the design content as illustrative sample data and keep the frontend easy to revise.
