@@ -16,6 +16,7 @@ The customer marketplace and admin dashboard are separate products with separate
 6. Preserve the foundation already in `package.json`, including routing, styling, form, query, state, and localization tools where appropriate.
 7. Continue the user's implementation checklist without changing its phase order or marking unchecked work complete prematurely.
 8. Preserve the established folder structure and feature boundaries; make structural changes only when explicitly requested.
+9. Include an accessible theme toggle in the header while retaining the reference design's dark default appearance.
 
 ## Non-goals for this phase
 
@@ -27,7 +28,7 @@ The customer marketplace and admin dashboard are separate products with separate
 
 ## Suggested milestones
 
-Use the following user-defined phases as the authoritative foundation roadmap. Phases 1 and 2 are finalized; all items in Phases 3–5 remain unchecked until completed.
+Use the following user-defined phases as the authoritative foundation roadmap. Phases 1 and 2 are finalized. Phase 3 infrastructure is implemented; Phases 4 and 5 remain planned work.
 
 ### Phase 1 — Core Foundation (finalized)
 
@@ -47,12 +48,12 @@ Use the following user-defined phases as the authoritative foundation roadmap. P
 
 ### Phase 3 — UI Infrastructure
 
-- [ ] Responsive Design System
-- [ ] Toast Notifications
-- [ ] Loading States
-- [ ] Error States
-- [ ] Empty States
-- [ ] Reusable UI Components
+- [x] Responsive Design System
+- [x] Toast Notifications
+- [x] Loading States
+- [x] Error States
+- [x] Empty States
+- [x] Reusable UI Components
 
 ### Phase 4 — Developer Experience
 

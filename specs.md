@@ -14,6 +14,7 @@ Use `design/Desktop.png`, `design/Tablet.png`, and `design/Mobile.png` as the vi
 - Inter Variable is already included. Keep typography clear, with large expressive headings and compact metadata.
 - The home page should include a hero search, featured beats, beat discovery/list, genre cards, license options, a producer call to action, footer, and a persistent audio player where the layout permits.
 - Adapt navigation and interactions to the viewport. In particular, use the mobile design's compact navigation, stacked sections, license selector, bottom player, and bottom navigation as references.
+- Add a theme toggle to the site header on desktop and mobile, even though it is not shown in the design references. Keep the design's dark appearance as the default and make the toggle accessible with a clear label.
 - Use existing artwork in `src/assets/images/` when it fits. Do not replace supplied design assets with unrelated imagery.
 - Preserve accessible contrast, keyboard operation, semantic landmarks, visible focus, and reduced-motion preferences.
 
@@ -37,7 +38,7 @@ Authentication, producer accounts, beat uploads, payment/checkout, license issua
 
 - React 19, TypeScript 6, Vite 8, React Router 8.
 - Tailwind CSS 4, shadcn/Radix UI components, Lucide icons, Inter Variable.
-- TanStack Query, Axios, Zod, React Hook Form, Zustand, i18next/react-i18next, and next-themes are already dependencies. Prefer existing tools when they fit; do not add a dependency for a small feature.
+- TanStack Query, Axios, Zod, React Hook Form, Zustand, i18next/react-i18next, next-themes, and Sonner are dependencies. Prefer existing tools when they fit; do not add a dependency for a small feature.
 - `@/` aliases to `src/` are configured in Vite and TypeScript.
 - App entry: `src/main.tsx`; providers: `src/app/provider.tsx`; routes: `src/app/router.tsx`; shared styles: `src/styles/global.css`.
 - Feature code is grouped under `src/features/`; shared UI/layout components are under `src/components/`.
@@ -74,12 +75,12 @@ The user reports Phases 1 and 2 finalized. Preserve the supplied check status fo
 
 ### Phase 3 — UI Infrastructure
 
-- [ ] Responsive Design System
-- [ ] Toast Notifications
-- [ ] Loading States
-- [ ] Error States
-- [ ] Empty States
-- [ ] Reusable UI Components
+- [x] Responsive Design System
+- [x] Toast Notifications
+- [x] Loading States
+- [x] Error States
+- [x] Empty States
+- [x] Reusable UI Components
 
 ### Phase 4 — Developer Experience
 
@@ -100,7 +101,7 @@ The user reports Phases 1 and 2 finalized. Preserve the supplied check status fo
 - [ ] Authentication
 - [ ] Customer / Admin Separation
 
-The checklist's unchecked items are planned work, even if some packages or partial code already exist. Zustand is already listed as a dependency, but its presence alone does not complete the Zustand State Management step. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
+Phase 3 infrastructure is in place: responsive design tokens and layout primitives, an app-wide Sonner toaster, shared loading/error/empty components, and existing button/input components. Trigger notifications with Sonner's `toast` API, such as `toast.success(...)` and `toast.error(...)`. Applying these building blocks across the complete storefront remains part of page implementation. The checklist's unchecked items are planned work, even if some packages or partial code already exist. Zustand is already listed as a dependency, but its presence alone does not complete the Zustand State Management step. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
 
 ## Guidance for AI coding agents
 

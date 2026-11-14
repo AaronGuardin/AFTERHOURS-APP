@@ -5,9 +5,7 @@ export function MainLayout() {
     <>
       <header>Navbar</header>
 
-      <main>
-        <Outlet />
-      </main>
+      <Outlet />
 
       <footer>Footer</footer>
     </>

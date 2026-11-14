@@ -13,7 +13,8 @@ export function SignUpForm() {
   });
 
   async function onSubmit(data: SignUpValues) {
-    console.log("Valid data:", data);
+    // Authentication is not connected yet. Do not log or persist credentials.
+    void data;
   }
 
   return (
