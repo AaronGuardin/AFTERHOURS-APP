@@ -62,7 +62,7 @@ Use the following user-defined phases as the authoritative foundation roadmap. P
 - [x] Vitest
 - [x] React Testing Library
 - [x] Playwright
-- [ ] Git Hooks
+- [x] Git Hooks
 
 ### Phase 5 — Marketplace Infrastructure
 
