@@ -57,11 +57,11 @@ Use the following user-defined phases as the authoritative foundation roadmap. P
 
 ### Phase 4 — Developer Experience
 
-- [ ] ESLint + Prettier
-- [ ] Path Alias
-- [ ] Vitest
-- [ ] React Testing Library
-- [ ] Playwright
+- [x] ESLint + Prettier
+- [x] Path Alias
+- [x] Vitest
+- [x] React Testing Library
+- [x] Playwright
 - [ ] Git Hooks
 
 ### Phase 5 — Marketplace Infrastructure

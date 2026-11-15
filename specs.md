@@ -84,11 +84,11 @@ The user reports Phases 1 and 2 finalized. Preserve the supplied check status fo
 
 ### Phase 4 — Developer Experience
 
-- [ ] ESLint + Prettier
-- [ ] Path Alias
-- [ ] Vitest
-- [ ] React Testing Library
-- [ ] Playwright
+- [x] ESLint + Prettier
+- [x] Path Alias
+- [x] Vitest
+- [x] React Testing Library
+- [x] Playwright
 - [ ] Git Hooks
 
 ### Phase 5 — Marketplace Infrastructure
@@ -101,7 +101,9 @@ The user reports Phases 1 and 2 finalized. Preserve the supplied check status fo
 - [ ] Authentication
 - [ ] Customer / Admin Separation
 
-Phase 3 infrastructure is in place: responsive design tokens and layout primitives, an app-wide Sonner toaster, shared loading/error/empty components, and existing button/input components. Trigger notifications with Sonner's `toast` API, such as `toast.success(...)` and `toast.error(...)`. Applying these building blocks across the complete storefront remains part of page implementation. The checklist's unchecked items are planned work, even if some packages or partial code already exist. Zustand is already listed as a dependency, but its presence alone does not complete the Zustand State Management step. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
+Phase 3 infrastructure is in place: responsive design tokens and layout primitives, an app-wide Sonner toaster, shared loading/error/empty components, and existing button/input components. Trigger notifications with Sonner's `toast` API, such as `toast.success(...)` and `toast.error(...)`. Applying these building blocks across the complete storefront remains part of page implementation.
+
+Phase 4's first five tools are configured: ESLint/Prettier scripts and config, Vite/TypeScript path aliases, Vitest with jsdom, React Testing Library, and Playwright. Unit/component tests live under `src/test/`; browser end-to-end tests live under `tests/e2e/` and use the root `playwright.config.ts`. The Playwright setup starts Vite automatically and runs desktop Chromium, Firefox, WebKit, and mobile Chromium projects. Run browser tests with `npm run test:e2e`; the report is written to `playwright-report/`. The remaining unchecked items are planned work, even if some packages or partial code already exist. Zustand is already listed as a dependency, but its presence alone does not complete the Zustand State Management step. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
 
 ## Guidance for AI coding agents
 
