@@ -74,6 +74,14 @@ Use the following user-defined phases as the authoritative foundation roadmap. P
 - [ ] Authentication
 - [ ] Customer / Admin Separation
 
+### Phase 5.1 — Audio Engine foundation
+
+- [x] Define audio feature folder boundaries
+- [x] Implement framework-independent browser audio engine
+- [x] Define shared audio engine snapshot/listener types
+- [ ] Build global player UI
+- [ ] Add Zustand audio store (deferred until the user starts Zustand)
+
 The admin dashboard must be architecturally separate from this customer-facing application. The checklist does not prescribe its repository or deployment arrangement; leave that choice open until the user defines it.
 
 ### 1. Storefront shell

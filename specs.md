@@ -101,9 +101,29 @@ The user reports Phases 1 and 2 finalized. Preserve the supplied check status fo
 - [ ] Authentication
 - [ ] Customer / Admin Separation
 
+### Phase 5.1 — Audio Engine foundation
+
+The customer app's audio feature follows this structure:
+
+```text
+src/features/audio/
+├── components/
+│   └── GlobalAudioPlayer.tsx
+├── engine/
+│   └── audio-engine.ts
+├── store/
+│   └── audio.store.ts
+└── types/
+    └── audio.types.ts
+```
+
+Implement the browser audio engine before the player UI or Zustand store. Keep it framework-independent: it owns an `HTMLAudioElement`, media controls, event subscriptions, and a typed immutable snapshot. React UI and Zustand state should be layered on later. Do not add Zustand store logic until the user explicitly starts that step. Audio assets are not currently present, so the engine must accept a preview URL and must not imply playback works without a real source.
+
 Phase 3 infrastructure is in place: responsive design tokens and layout primitives, an app-wide Sonner toaster, shared loading/error/empty components, and existing button/input components. Trigger notifications with Sonner's `toast` API, such as `toast.success(...)` and `toast.error(...)`. Applying these building blocks across the complete storefront remains part of page implementation.
 
 Phase 4 is configured: ESLint/Prettier scripts and config, Vite/TypeScript path aliases, Vitest with jsdom, React Testing Library, Playwright, and Husky with a `lint-staged` pre-commit hook. Unit/component tests live under `src/test/`; browser end-to-end tests live under `tests/e2e/` and use the root `playwright.config.ts`. Vitest excludes `tests/e2e/` so the two test runners do not pick up each other's specs. The Playwright setup starts Vite automatically and runs desktop Chromium, Firefox, WebKit, and mobile Chromium projects. Run browser tests with `npm run test:e2e`; the report is written to `playwright-report/`. Zustand is already listed as a dependency, but its presence alone does not complete the Zustand State Management step. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
+
+Phase 5.1 currently contains the browser audio engine and shared audio types only. The global player and Zustand store remain future steps.
 
 ## Guidance for AI coding agents
 
