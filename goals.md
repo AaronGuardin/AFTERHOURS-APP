@@ -66,9 +66,9 @@ Use the following user-defined phases as the authoritative foundation roadmap. P
 
 ### Phase 5 — Marketplace Infrastructure
 
-- [ ] Global Audio Player
+- [x] Global Audio Player
 - [ ] Search & Filtering
-- [ ] Zustand State Management
+- [x] Zustand State Management (audio feature store)
 - [ ] Cart State
 - [ ] Favorites
 - [ ] Authentication
@@ -79,8 +79,8 @@ Use the following user-defined phases as the authoritative foundation roadmap. P
 - [x] Define audio feature folder boundaries
 - [x] Implement framework-independent browser audio engine
 - [x] Define shared audio engine snapshot/listener types
-- [ ] Build global player UI
-- [ ] Add Zustand audio store (deferred until the user starts Zustand)
+- [x] Connect Zustand audio store to the engine
+- [x] Build global player UI
 
 The admin dashboard must be architecturally separate from this customer-facing application. The checklist does not prescribe its repository or deployment arrangement; leave that choice open until the user defines it.
 

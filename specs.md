@@ -93,9 +93,9 @@ The user reports Phases 1 and 2 finalized. Preserve the supplied check status fo
 
 ### Phase 5 — Marketplace Infrastructure
 
-- [ ] Global Audio Player
+- [x] Global Audio Player
 - [ ] Search & Filtering
-- [ ] Zustand State Management
+- [x] Zustand State Management (audio feature store)
 - [ ] Cart State
 - [ ] Favorites
 - [ ] Authentication
@@ -117,13 +117,13 @@ src/features/audio/
     └── audio.types.ts
 ```
 
-Implement the browser audio engine before the player UI or Zustand store. Keep it framework-independent: it owns an `HTMLAudioElement`, media controls, event subscriptions, and a typed immutable snapshot. React UI and Zustand state should be layered on later. Do not add Zustand store logic until the user explicitly starts that step. Audio assets are not currently present, so the engine must accept a preview URL and must not imply playback works without a real source.
+The browser audio engine is framework-independent: it owns an `HTMLAudioElement`, media controls, event subscriptions, and a typed immutable snapshot. `audio.store.ts` connects the engine to Zustand and exposes track metadata, playback status, and playback actions. `GlobalAudioPlayer.tsx` renders persistent controls from the shared store and mounts in the customer layout. Audio assets are not currently present, so callers must supply a real preview URL; the player stays hidden until a track is loaded.
 
 Phase 3 infrastructure is in place: responsive design tokens and layout primitives, an app-wide Sonner toaster, shared loading/error/empty components, and existing button/input components. Trigger notifications with Sonner's `toast` API, such as `toast.success(...)` and `toast.error(...)`. Applying these building blocks across the complete storefront remains part of page implementation.
 
-Phase 4 is configured: ESLint/Prettier scripts and config, Vite/TypeScript path aliases, Vitest with jsdom, React Testing Library, Playwright, and Husky with a `lint-staged` pre-commit hook. Unit/component tests live under `src/test/`; browser end-to-end tests live under `tests/e2e/` and use the root `playwright.config.ts`. Vitest excludes `tests/e2e/` so the two test runners do not pick up each other's specs. The Playwright setup starts Vite automatically and runs desktop Chromium, Firefox, WebKit, and mobile Chromium projects. Run browser tests with `npm run test:e2e`; the report is written to `playwright-report/`. Zustand is already listed as a dependency, but its presence alone does not complete the Zustand State Management step. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
+Phase 4 is configured: ESLint/Prettier scripts and config, Vite/TypeScript path aliases, Vitest with jsdom, React Testing Library, Playwright, and Husky with a `lint-staged` pre-commit hook. Unit/component tests live under `src/test/`; browser end-to-end tests live under `tests/e2e/` and use the root `playwright.config.ts`. Vitest excludes `tests/e2e/` so the two test runners do not pick up each other's specs. The Playwright setup starts Vite automatically and runs desktop Chromium, Firefox, WebKit, and mobile Chromium projects. Run browser tests with `npm run test:e2e`; the report is written to `playwright-report/`. Zustand powers the audio feature store; this does not imply cart or favorites state has been implemented. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
 
-Phase 5.1 currently contains the browser audio engine and shared audio types only. The global player and Zustand store remain future steps.
+Phase 5.1 currently contains the browser audio engine, shared audio types, Zustand audio store, and persistent global player UI. The player supports play/pause, seeking, volume, mute, playback error feedback, and clearing the active track. A user-provided demo MP3 at `public/audio/demo-preview.mp3` can be loaded from the home page; the global player otherwise remains hidden until a track is selected. Zustand state for cart, favorites, or other marketplace features is not part of this audio store.
 
 ## Guidance for AI coding agents
 
