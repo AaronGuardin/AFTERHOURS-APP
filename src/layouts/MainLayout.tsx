@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Outlet } from "react-router";
 
+import { Navbar } from "@/components/layout/navbar/Navbar";
 import { useAudioStore } from "@/features/audio/store/audio.store";
 
 const GlobalAudioPlayer = lazy(() =>
@@ -14,7 +15,7 @@ export function MainLayout() {
 
   return (
     <div className={hasActiveTrack ? "pb-20" : undefined}>
-      <header>Navbar</header>
+      <Navbar />
 
       <Outlet />
 

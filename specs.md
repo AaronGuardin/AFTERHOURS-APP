@@ -42,6 +42,8 @@ Authentication, producer accounts, beat uploads, payment/checkout, license issua
 - `@/` aliases to `src/` are configured in Vite and TypeScript.
 - App entry: `src/main.tsx`; providers: `src/app/provider.tsx`; routes: `src/app/router.tsx`; shared styles: `src/styles/global.css`.
 - Feature code is grouped under `src/features/`; shared UI/layout components are under `src/components/`.
+- Keep app-wide utilities and infrastructure in the singular `src/lib/` folder. Put domain-specific API modules, schemas, hooks, stores, and types inside their owning feature. Add feature subfolders when implementation needs them rather than keeping empty scaffolding directories.
+- The shared customer navbar lives under `src/components/layout/navbar/` (`Navbar`, `NavbarLogo`, `NavbarLinks`, `NavbarSearch`, `NavbarActions`, and `MobileMenu`). `NavbarSearch` is a sibling of `NavbarActions` in `Navbar`. Mobile navigation uses the reusable shadcn-style Sheet in `src/components/ui/sheet.tsx`. The Settings popover contains the shared language and theme controls. Home and Beats are implemented routes; Producer and Pricing currently point to `/#producers` and `/#pricing` anchors for sections to be added later.
 - Existing routes are `/` and `/beats`. The layouts, home, and beats pages are still skeletal. There is a beat query pointing at `/` and marked TODO; do not rely on it as a real service.
 - `src/config/env.ts` currently requires `VITE_API_URL` at startup. For the no-backend phase, avoid making the frontend require an API URL just to run; make the mock-data path work without a server.
 
