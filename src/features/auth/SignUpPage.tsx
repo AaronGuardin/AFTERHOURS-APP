@@ -18,8 +18,7 @@ export function SignUpPage() {
               Create an account
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              This form previews the account flow. Credentials are not sent or
-              stored.
+              Create an account to keep your AFTERHOURS experience connected.
             </p>
             <div className="mt-6">
               <SignUpForm />

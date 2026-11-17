@@ -18,7 +18,7 @@ export function SignInPage() {
               Sign in
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Account access is a frontend preview; sign-in is not connected.
+              Sign in to your AFTERHOURS account.
             </p>
             <div className="mt-6">
               <SignInForm />

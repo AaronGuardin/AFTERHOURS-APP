@@ -4,14 +4,14 @@ import { Link } from "react-router";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
-import { mockBeats } from "@/features/beats/data/mock-beats";
 import { BeatsList } from "@/features/beats/components/BeatList";
-
-const trendingBeats = [...mockBeats]
-  .sort((a, b) => b.plays - a.plays)
-  .slice(0, 6);
+import { LoadingState } from "@/components/ui/LoadingState";
+import { useBeats } from "@/features/beats/hooks/use-beats";
 
 export function BeatDiscoveryPreview() {
+  const { data, isPending, isError } = useBeats({ sort: "popular", limit: 6 });
+  const trendingBeats = data?.beats ?? [];
+
   return (
     <Section
       spacing="spacious"
@@ -40,9 +40,21 @@ export function BeatDiscoveryPreview() {
             </Link>
           </Button>
         </div>
-        <div className="mt-6 rounded-2xl border border-border/70 bg-background/50 px-1 sm:px-2">
-          <BeatsList beats={trendingBeats} />
-        </div>
+        {isPending ? (
+          <LoadingState label="Loading trending beats…" className="mt-6" />
+        ) : isError ? (
+          <p className="mt-6 text-sm text-muted-foreground" role="status">
+            Trending beats are temporarily unavailable.
+          </p>
+        ) : trendingBeats.length === 0 ? (
+          <p className="mt-6 text-sm text-muted-foreground" role="status">
+            No beats have been published yet.
+          </p>
+        ) : (
+          <div className="mt-6 rounded-2xl border border-border/70 bg-background/50 px-1 sm:px-2">
+            <BeatsList beats={trendingBeats} />
+          </div>
+        )}
       </Container>
     </Section>
   );

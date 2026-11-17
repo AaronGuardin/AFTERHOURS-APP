@@ -1,5 +1,5 @@
 export type Beat = {
-  id: number;
+  id: number | string;
   title: string;
   producer: string;
   genre: string;

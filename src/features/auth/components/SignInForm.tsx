@@ -1,24 +1,32 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
+import { useNavigate } from "react-router";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import { signInSchema, type SignInValues } from "../schemas/auth.schema";
+import { getAuthErrorMessage } from "../services/auth-api";
+import { useSignIn } from "../hooks/use-auth";
 
 export function SignInForm() {
+  const navigate = useNavigate();
+  const signIn = useSignIn();
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<SignInValues>({ resolver: zodResolver(signInSchema) });
 
-  function onSubmit(data: SignInValues) {
-    void data;
-    toast.info(
-      "Sign in is not connected yet. Your credentials were not sent or saved.",
-    );
+  async function onSubmit(data: SignInValues) {
+    try {
+      await signIn.mutateAsync(data);
+      toast.success("You’re signed in.");
+      navigate("/");
+    } catch (error) {
+      toast.error(getAuthErrorMessage(error));
+    }
   }
 
   return (
@@ -62,7 +70,7 @@ export function SignInForm() {
       <Button
         type="submit"
         className="w-full rounded-xl"
-        disabled={isSubmitting}
+        disabled={isSubmitting || signIn.isPending}
       >
         Sign in
       </Button>

@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-  VITE_API_URL: z.url({
-    protocol: /^https?$/,
-  }),
+  VITE_API_URL: z
+    .url({ protocol: /^https?$/ })
+    .default("http://localhost:3000/api"),
 });
 
 export const env = envSchema.parse({

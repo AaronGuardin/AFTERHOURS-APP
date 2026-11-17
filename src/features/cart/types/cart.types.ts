@@ -2,7 +2,7 @@ import type { BeatLicense } from "@/features/beats/types/beat.types";
 
 export type CartItem = {
   id: string;
-  beatId: number;
+  beatId: number | string;
   title: string;
   producer: string;
   artwork: string;

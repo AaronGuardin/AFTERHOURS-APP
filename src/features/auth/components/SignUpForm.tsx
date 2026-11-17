@@ -1,24 +1,32 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
+import { useNavigate } from "react-router";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import { signUpSchema, type SignUpValues } from "../schemas/auth.schema";
+import { getAuthErrorMessage } from "../services/auth-api";
+import { useSignUp } from "../hooks/use-auth";
 
 export function SignUpForm() {
+  const navigate = useNavigate();
+  const signUp = useSignUp();
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<SignUpValues>({ resolver: zodResolver(signUpSchema) });
 
-  function onSubmit(data: SignUpValues) {
-    void data;
-    toast.info(
-      "Sign up is not connected yet. Your credentials were not sent or saved.",
-    );
+  async function onSubmit(data: SignUpValues) {
+    try {
+      await signUp.mutateAsync(data);
+      toast.success("Your AFTERHOURS account is ready.");
+      navigate("/");
+    } catch (error) {
+      toast.error(getAuthErrorMessage(error));
+    }
   }
 
   return (
@@ -79,7 +87,7 @@ export function SignUpForm() {
       <Button
         type="submit"
         className="w-full rounded-xl"
-        disabled={isSubmitting}
+        disabled={isSubmitting || signUp.isPending}
       >
         Create account
       </Button>

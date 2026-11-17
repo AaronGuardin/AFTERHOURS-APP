@@ -1,11 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { mockBeats } from "../data/mock-beats";
+import { fetchBeats, type BeatApiParams } from "../services/beats-api";
 
-export function useBeats() {
+export function useBeats(params: BeatApiParams = {}) {
   return useQuery({
-    queryKey: ["beats"],
-    queryFn: async () => mockBeats,
-    staleTime: Infinity,
+    queryKey: ["beats", params],
+    queryFn: () => fetchBeats(params),
   });
 }

@@ -5,13 +5,43 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorState } from "@/components/ui/ErrorState";
+import { LoadingState } from "@/components/ui/LoadingState";
 import { AddToCartButton } from "@/features/cart/components/AddToCartButton";
 
-import { mockBeats } from "./data/mock-beats";
+import { useBeat } from "./hooks/use-beat";
 
 export function BeatDetailsPage() {
   const { beatId } = useParams();
-  const beat = mockBeats.find((item) => item.id === Number(beatId));
+  const { data: beat, isPending, isError, refetch } = useBeat(beatId);
+
+  if (isPending) {
+    return (
+      <main>
+        <Section>
+          <Container width="narrow">
+            <LoadingState label="Loading beat…" />
+          </Container>
+        </Section>
+      </main>
+    );
+  }
+
+  if (isError) {
+    return (
+      <main>
+        <Section>
+          <Container width="narrow">
+            <ErrorState
+              title="We couldn’t load this beat"
+              description="Check your connection to the marketplace API and try again."
+              onRetry={() => void refetch()}
+            />
+          </Container>
+        </Section>
+      </main>
+    );
+  }
 
   if (!beat) {
     return (

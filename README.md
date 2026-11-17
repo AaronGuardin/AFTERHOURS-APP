@@ -1,5 +1,9 @@
 # React + TypeScript + Vite
 
+## Local API connection
+
+The frontend uses `VITE_API_URL`, which defaults to `http://localhost:3000/api`. Start the API from `../api` with its database migrated and seeded, then run this app with `npm run dev`. Sign-up and sign-in use the API's HTTP-only session cookie; the browser sends it automatically.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

@@ -9,19 +9,29 @@ import { BeatsList } from "./components/BeatList";
 import { BeatFiltersBar } from "./components/BeatFiltersBar";
 import { useBeats } from "./hooks/use-beats";
 import type { BeatFilters } from "./types/beat-filters.types";
-import { defaultBeatFilters, filterBeats } from "./utils/filter-beats";
+import { defaultBeatFilters } from "./utils/filter-beats";
 
 export function BeatsPage() {
-  const { data: beats = [], isPending, isError, refetch } = useBeats();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
   const [filters, setFilters] = useState<BeatFilters>(defaultBeatFilters);
   const [visibleCount, setVisibleCount] = useState(6);
+  const { data, isPending, isError, refetch } = useBeats({
+    q: query || undefined,
+    genre: filters.genre || undefined,
+    mood: filters.mood || undefined,
+    key: filters.key || undefined,
+    license: filters.license || undefined,
+    bpmMin: filters.bpmMin,
+    bpmMax: filters.bpmMax,
+    priceMin: filters.priceMin,
+    priceMax: filters.priceMax,
+    sort: filters.sort,
+    limit: 100,
+  });
+  const beats = useMemo(() => data?.beats ?? [], [data?.beats]);
 
-  const filteredBeats = useMemo(
-    () => filterBeats(beats, query, filters),
-    [beats, filters, query],
-  );
+  const filteredBeats = beats;
   const visibleBeats = filteredBeats.slice(0, visibleCount);
   const genres = useMemo(
     () => [...new Set(beats.map((beat) => beat.genre))].sort(),
