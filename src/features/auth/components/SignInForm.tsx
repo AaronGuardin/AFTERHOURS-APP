@@ -1,0 +1,71 @@
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+import { signInSchema, type SignInValues } from "../schemas/auth.schema";
+
+export function SignInForm() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<SignInValues>({ resolver: zodResolver(signInSchema) });
+
+  function onSubmit(data: SignInValues) {
+    void data;
+    toast.info(
+      "Sign in is not connected yet. Your credentials were not sent or saved.",
+    );
+  }
+
+  return (
+    <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
+      <div className="space-y-2">
+        <label htmlFor="signin-email" className="text-sm font-medium">
+          Email
+        </label>
+        <Input
+          id="signin-email"
+          type="email"
+          autoComplete="email"
+          className="h-10 rounded-xl border-border bg-card"
+          aria-invalid={Boolean(errors.email)}
+          {...register("email")}
+        />
+        {errors.email && (
+          <p className="text-sm text-destructive" role="alert">
+            {errors.email.message}
+          </p>
+        )}
+      </div>
+      <div className="space-y-2">
+        <label htmlFor="signin-password" className="text-sm font-medium">
+          Password
+        </label>
+        <Input
+          id="signin-password"
+          type="password"
+          autoComplete="current-password"
+          className="h-10 rounded-xl border-border bg-card"
+          aria-invalid={Boolean(errors.password)}
+          {...register("password")}
+        />
+        {errors.password && (
+          <p className="text-sm text-destructive" role="alert">
+            {errors.password.message}
+          </p>
+        )}
+      </div>
+      <Button
+        type="submit"
+        className="w-full rounded-xl"
+        disabled={isSubmitting}
+      >
+        Sign in
+      </Button>
+    </form>
+  );
+}

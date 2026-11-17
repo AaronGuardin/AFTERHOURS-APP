@@ -48,7 +48,7 @@ export function MobileMenu() {
         </div>
 
         <div className="border-t border-border/70 pt-4">
-          <NavbarActions placement="menu" />
+          <NavbarActions placement="menu" onNavigate={closeMenu} />
         </div>
       </SheetContent>
     </Sheet>

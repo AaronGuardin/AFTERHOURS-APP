@@ -1,13 +1,15 @@
+import type { BeatLicense } from "./beat.types";
+
 export type BeatSort = "newest" | "price-asc" | "price-desc" | "popular";
 
 export type BeatFilters = {
-  q?: string;
-  genre?: string;
-  mood?: string;
+  genre: string;
+  mood: string;
   bpmMin?: number;
   bpmMax?: number;
+  key: string;
   priceMin?: number;
   priceMax?: number;
-  license?: string;
+  license: BeatLicense | "";
   sort?: BeatSort;
 };

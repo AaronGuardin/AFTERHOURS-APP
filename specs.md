@@ -32,7 +32,7 @@ Use `design/Desktop.png`, `design/Tablet.png`, and `design/Mobile.png` as the vi
 
 ### Later, once a backend exists
 
-Authentication, producer accounts, beat uploads, payment/checkout, license issuance, actual downloads, server-backed favorites/cart, and production search/catalog APIs are future integrations. Leave clean integration points, but do not build fake security or payment flows in the frontend milestone.
+Authentication, producer accounts, beat uploads, payment/checkout, license issuance, actual downloads, server-backed favorites/cart, and production search/catalog APIs are future integrations. The frontend has a local demo cart; keep it clearly separate from any future server-backed cart. Leave clean integration points, but do not build fake security or payment flows in the frontend milestone.
 
 ## Existing technical foundation
 
@@ -42,9 +42,10 @@ Authentication, producer accounts, beat uploads, payment/checkout, license issua
 - `@/` aliases to `src/` are configured in Vite and TypeScript.
 - App entry: `src/main.tsx`; providers: `src/app/provider.tsx`; routes: `src/app/router.tsx`; shared styles: `src/styles/global.css`.
 - Feature code is grouped under `src/features/`; shared UI/layout components are under `src/components/`.
+- Compose page content sections as `<Section><Container>…</Container></Section>`. `Section` owns the semantic section landmark and vertical spacing; `Container` controls the content width and horizontal padding. Use one `Container` per section, and use `Container` by itself for non-section layout groups such as the navbar or footer.
 - Keep app-wide utilities and infrastructure in the singular `src/lib/` folder. Put domain-specific API modules, schemas, hooks, stores, and types inside their owning feature. Add feature subfolders when implementation needs them rather than keeping empty scaffolding directories.
-- The shared customer navbar lives under `src/components/layout/navbar/` (`Navbar`, `NavbarLogo`, `NavbarLinks`, `NavbarSearch`, `NavbarActions`, and `MobileMenu`). `NavbarSearch` is a sibling of `NavbarActions` in `Navbar`. Mobile navigation uses the reusable shadcn-style Sheet in `src/components/ui/sheet.tsx`. The Settings popover contains the shared language and theme controls. Home and Beats are implemented routes; Producer and Pricing currently point to `/#producers` and `/#pricing` anchors for sections to be added later.
-- Existing routes are `/` and `/beats`. The layouts, home, and beats pages are still skeletal. There is a beat query pointing at `/` and marked TODO; do not rely on it as a real service.
+- The shared customer navbar lives under `src/components/layout/navbar/`. It uses a stacked announcement, primary action, and secondary route row inspired by marketplace headers. `NavbarSearch` is a sibling of `NavbarActions` in `Navbar`. The mobile navigation uses the reusable shadcn-style Sheet in `src/components/ui/sheet.tsx`; the Settings popover contains the shared language and theme controls.
+- Customer routes are `/`, `/beats`, `/beats/:beatId`, `/producers`, `/genres`, `/pricing`, `/sell`, `/cart`, `/sign-in`, and `/sign-up`, with a not-found page for other paths. The home, catalog, producer, genre, pricing, seller-information, beat-detail, and cart pages use local demo content. Account forms validate input but do not send or store credentials. No marketplace flow uses a backend yet.
 - `src/config/env.ts` currently requires `VITE_API_URL` at startup. For the no-backend phase, avoid making the frontend require an API URL just to run; make the mock-data path work without a server.
 
 ## Architecture boundaries
@@ -96,9 +97,9 @@ The user reports Phases 1 and 2 finalized. Preserve the supplied check status fo
 ### Phase 5 — Marketplace Infrastructure
 
 - [x] Global Audio Player
-- [ ] Search & Filtering
+- [x] Search & Filtering
 - [x] Zustand State Management (audio feature store)
-- [ ] Cart State
+- [x] Cart State
 - [ ] Favorites
 - [ ] Authentication
 - [ ] Customer / Admin Separation
@@ -123,9 +124,13 @@ The browser audio engine is framework-independent: it owns an `HTMLAudioElement`
 
 Phase 3 infrastructure is in place: responsive design tokens and layout primitives, an app-wide Sonner toaster, shared loading/error/empty components, and existing button/input components. Trigger notifications with Sonner's `toast` API, such as `toast.success(...)` and `toast.error(...)`. Applying these building blocks across the complete storefront remains part of page implementation.
 
-Phase 4 is configured: ESLint/Prettier scripts and config, Vite/TypeScript path aliases, Vitest with jsdom, React Testing Library, Playwright, and Husky with a `lint-staged` pre-commit hook. Unit/component tests live under `src/test/`; browser end-to-end tests live under `tests/e2e/` and use the root `playwright.config.ts`. Vitest excludes `tests/e2e/` so the two test runners do not pick up each other's specs. The Playwright setup starts Vite automatically and runs desktop Chromium, Firefox, WebKit, and mobile Chromium projects. Run browser tests with `npm run test:e2e`; the report is written to `playwright-report/`. Zustand powers the audio feature store; this does not imply cart or favorites state has been implemented. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
+Phase 4 is configured: ESLint/Prettier scripts and config, Vite/TypeScript path aliases, Vitest with jsdom, React Testing Library, Playwright, and Husky with a `lint-staged` pre-commit hook. Unit/component tests live under `src/test/`; browser end-to-end tests live under `tests/e2e/` and use the root `playwright.config.ts`. Vitest excludes `tests/e2e/` so the two test runners do not pick up each other's specs. The Playwright setup starts Vite automatically and runs desktop Chromium, Firefox, WebKit, and mobile Chromium projects. Run browser tests with `npm run test:e2e`; the report is written to `playwright-report/`. Zustand powers the audio and cart feature stores; favorites state has not been implemented. Customer/admin separation means the admin dashboard remains a distinct application; it does not authorize adding admin functionality to this app.
 
-Phase 5.1 currently contains the browser audio engine, shared audio types, Zustand audio store, and persistent global player UI. The player supports play/pause, seeking, volume, mute, playback error feedback, and clearing the active track. A user-provided demo MP3 at `public/audio/demo-preview.mp3` can be loaded from the home page; the global player otherwise remains hidden until a track is selected. Zustand state for cart, favorites, or other marketplace features is not part of this audio store.
+Phase 5.1 currently contains the browser audio engine, shared audio types, Zustand audio store, and persistent global player UI. The player supports play/pause, seeking, volume, mute, playback error feedback, and clearing the active track. A user-provided demo MP3 at `public/audio/demo-preview.mp3` can be loaded from the home page; the global player otherwise remains hidden until a track is selected. Cart state lives in its own feature store.
+
+Search and filtering currently use local sample beats in `src/features/beats/data/mock-beats.ts`. The header search submits to `/beats?q=...`, and the Beats page initializes its search field from that query parameter. The page filters by text, genre, mood, BPM, price, musical key, and license, and sorts by popularity, newest, or price. This is frontend-only and does not call the backend.
+
+The demo cart lives in `src/features/cart/`. Zustand persists its beat items in browser local storage, prevents duplicate beat/license entries, and exposes remove and clear actions. Catalog rows add beats with the available MP3 license at the sample beat price. The navbar cart displays its count, item list, and subtotal. Checkout is unavailable until a backend exists.
 
 ## Guidance for AI coding agents
 

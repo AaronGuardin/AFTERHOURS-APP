@@ -1,62 +1,50 @@
+import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/button";
-import { useAudioStore } from "@/features/audio/store/audio.store";
-import type { AudioTrack } from "@/features/audio/types/audio.types";
-import { toast } from "sonner";
 
-const demoTrack: AudioTrack = {
-  id: "demo-cursed-meadow",
-  title: "အချစ်လေးဘယ်ရောက်",
-  artist: "Cursed Meadow · Demo preview",
-  audioUrl: "/audio/demo-preview.mp3",
-};
+import { FeaturedBeats } from "./components/FeaturedBeats";
+import { BeatDiscoveryPreview } from "./components/BeatDiscoveryPreview";
+import { HomeHero } from "./components/HomeHero";
+import { ProducerCallout } from "./components/ProducerCallout";
+import { GenreSection } from "@/features/genres/components/GenreSection";
+import { LicenseOverview } from "@/features/pricing/components/LicenseOverview";
+
+const marketplaceBenefits = [
+  "Independent producer sounds",
+  "Clear license options",
+  "A player for your previews",
+];
 
 export function HomePage() {
-  const activeTrack = useAudioStore((state) => state.activeTrack);
-  const loadTrack = useAudioStore((state) => state.loadTrack);
-
-  function handleTestToast() {
-    toast.success("Toast is working!");
-  }
-
   return (
     <main>
-      <section className="py-12 md:py-16 lg:py-24">
-        <Container>
-          <h1 className="text-3xl font-bold md:text-4xl lg:text-5xl">
-            Welcome to AFTERHOURS
-          </h1>
+      <HomeHero />
 
-          <p className="mt-4 text-muted-foreground">Discover your next beat.</p>
-
-          <div className="mt-8 max-w-xl rounded-xl border border-border bg-card p-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              Audio player demo
-            </p>
-            <h2 className="mt-2 text-lg font-semibold">{demoTrack.title}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              A local preview using the audio file you provided.
-            </p>
-            <Button
-              type="button"
-              className="mt-4"
-              onClick={() => loadTrack(demoTrack)}
-            >
-              {activeTrack?.id === demoTrack.id
-                ? "Reload player preview"
-                : "Load player preview"}
-            </Button>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleTestToast}
-            className="mt-6 rounded-md bg-primary px-4 py-2 text-primary-foreground"
-          >
-            Test Toast
-          </button>
+      <Section
+        spacing="compact"
+        surface="muted"
+        className="border-b border-border/70"
+        aria-label="Marketplace highlights"
+      >
+        <Container width="wide">
+          <ul className="grid gap-3 text-sm text-muted-foreground sm:grid-cols-3 sm:gap-6">
+            {marketplaceBenefits.map((benefit) => (
+              <li key={benefit} className="flex items-center gap-3">
+                <span
+                  className="size-1.5 shrink-0 rounded-full bg-brand-highlight"
+                  aria-hidden="true"
+                />
+                {benefit}
+              </li>
+            ))}
+          </ul>
         </Container>
-      </section>
+      </Section>
+
+      <FeaturedBeats />
+      <BeatDiscoveryPreview />
+      <GenreSection />
+      <LicenseOverview />
+      <ProducerCallout />
     </main>
   );
 }

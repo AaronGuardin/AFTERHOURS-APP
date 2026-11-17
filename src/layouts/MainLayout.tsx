@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Outlet } from "react-router";
 
 import { Navbar } from "@/components/layout/navbar/Navbar";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { useAudioStore } from "@/features/audio/store/audio.store";
 
 const GlobalAudioPlayer = lazy(() =>
@@ -19,7 +20,7 @@ export function MainLayout() {
 
       <Outlet />
 
-      <footer>Footer</footer>
+      <SiteFooter />
       <Suspense fallback={null}>
         <GlobalAudioPlayer />
       </Suspense>

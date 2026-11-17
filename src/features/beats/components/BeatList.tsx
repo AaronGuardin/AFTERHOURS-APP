@@ -1,42 +1,60 @@
-import { useBeats } from "../hooks/use-beats";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { ErrorState } from "@/components/ui/ErrorState";
-import { LoadingState } from "@/components/ui/LoadingState";
+import type { Beat } from "../types/beat.types";
+import { AddToCartButton } from "@/features/cart/components/AddToCartButton";
+import { Link } from "react-router";
 
-export function BeatsList() {
-  const { data: beats, isPending, isError, refetch } = useBeats();
+type BeatsListProps = {
+  beats: Beat[];
+};
 
-  if (isPending) {
-    return <LoadingState label="Loading beats…" />;
-  }
-
-  if (isError) {
-    return (
-      <ErrorState
-        title="We couldn’t load the beats"
-        description="Check your connection and try again."
-        onRetry={() => void refetch()}
-      />
-    );
-  }
-
-  if (beats.length === 0) {
-    return (
-      <EmptyState
-        title="No beats yet"
-        description="There aren’t any beats to show right now. Check back soon."
-      />
-    );
-  }
-
+export function BeatsList({ beats }: BeatsListProps) {
   return (
-    <div>
-      {beats.map((beat) => (
-        <div key={beat.id}>
-          <h2>{beat.title}</h2>
-          <p>{beat.producer}</p>
-          <p>${beat.price}</p>
-        </div>
+    <div className="divide-y divide-border/70 border-y border-border/70">
+      {beats.map((beat, index) => (
+        <article
+          key={beat.id}
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-2 py-3 transition-colors hover:bg-card/60 sm:gap-4 sm:px-3 lg:grid-cols-[minmax(0,1fr)_140px_100px_80px_auto]"
+          aria-label={`${beat.title} by ${beat.producer}`}
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="hidden w-6 shrink-0 text-right text-xs tabular-nums text-muted-foreground sm:block">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <img
+              src={beat.artwork}
+              alt=""
+              className="size-14 shrink-0 rounded-lg object-cover sm:size-16"
+              loading="lazy"
+            />
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-semibold text-foreground sm:text-base">
+                <Link
+                  to={`/beats/${beat.id}`}
+                  className="rounded-sm outline-none hover:text-brand-accent focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {beat.title}
+                </Link>
+              </h2>
+              <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                {beat.producer}
+              </p>
+              <p className="mt-1 truncate text-xs text-muted-foreground lg:hidden">
+                {beat.genre} <span aria-hidden="true">·</span> {beat.bpm} BPM{" "}
+                <span aria-hidden="true">·</span> {beat.key}
+              </p>
+            </div>
+          </div>
+
+          <p className="hidden truncate text-sm text-muted-foreground lg:block">
+            {beat.genre}
+          </p>
+          <p className="hidden text-sm tabular-nums text-muted-foreground lg:block">
+            {beat.bpm} BPM
+          </p>
+          <p className="hidden text-sm tabular-nums text-muted-foreground lg:block">
+            {beat.duration}
+          </p>
+          <AddToCartButton beat={beat} />
+        </article>
       ))}
     </div>
   );

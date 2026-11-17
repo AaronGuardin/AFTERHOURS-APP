@@ -67,9 +67,9 @@ Use the following user-defined phases as the authoritative foundation roadmap. P
 ### Phase 5 — Marketplace Infrastructure
 
 - [x] Global Audio Player
-- [ ] Search & Filtering
+- [x] Search & Filtering
 - [x] Zustand State Management (audio feature store)
-- [ ] Cart State
+- [x] Cart State
 - [ ] Favorites
 - [ ] Authentication
 - [ ] Customer / Admin Separation

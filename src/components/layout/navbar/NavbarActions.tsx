@@ -1,5 +1,5 @@
-import { Settings2, ShoppingBag } from "lucide-react";
-import { toast } from "sonner";
+import { ArrowUpRight, Settings2 } from "lucide-react";
+import { Link } from "react-router";
 
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
@@ -9,38 +9,36 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { CartPopover } from "@/features/cart/components/CartPopover";
 
 type NavbarActionsProps = {
   placement?: "header" | "menu";
+  onNavigate?: () => void;
 };
 
-export function NavbarActions({ placement = "header" }: NavbarActionsProps) {
+export function NavbarActions({
+  placement = "header",
+  onNavigate,
+}: NavbarActionsProps) {
   if (placement === "menu") {
     return (
       <div className="flex flex-col gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => toast.info("Sign up will be available soon.")}
-        >
-          Sign up
+        <Button asChild variant="outline">
+          <Link to="/sign-up" onClick={onNavigate}>
+            Sign up
+          </Link>
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => toast.info("Sign in will be available soon.")}
-        >
-          Login
+        <Button asChild variant="outline">
+          <Link to="/sign-in" onClick={onNavigate}>
+            Sign in
+          </Link>
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="justify-center"
-          onClick={() => toast.info("Your cart will be available soon.")}
-        >
-          <ShoppingBag aria-hidden="true" />
-          Cart
+        <Button asChild>
+          <Link to="/sell" onClick={onNavigate}>
+            Start selling beats <ArrowUpRight aria-hidden="true" />
+          </Link>
         </Button>
+        <CartPopover placement="menu" onNavigate={onNavigate} />
       </div>
     );
   }
@@ -48,35 +46,31 @@ export function NavbarActions({ placement = "header" }: NavbarActionsProps) {
   return (
     <div className="flex items-center gap-0 sm:gap-1">
       <Button
-        type="button"
+        asChild
         variant="ghost"
         size="sm"
         className="hidden px-2 md:inline-flex"
-        onClick={() => toast.info("Sign up will be available soon.")}
       >
-        Sign up
+        <Link to="/sign-up">Sign up</Link>
       </Button>
       <Button
-        type="button"
+        asChild
         variant="ghost"
         size="sm"
         className="hidden px-2 md:inline-flex"
-        onClick={() => toast.info("Sign in will be available soon.")}
       >
-        Login
+        <Link to="/sign-in">Sign in</Link>
+      </Button>
+      <Button
+        asChild
+        className="hidden rounded-xl bg-gradient-to-r from-brand-accent to-brand-highlight px-4 font-semibold text-white shadow-sm shadow-brand-accent/20 hover:brightness-110 lg:inline-flex"
+      >
+        <Link to="/sell">
+          Start selling <ArrowUpRight aria-hidden="true" />
+        </Link>
       </Button>
 
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        className="hidden md:inline-flex"
-        aria-label="Cart"
-        title="Cart"
-        onClick={() => toast.info("Your cart will be available soon.")}
-      >
-        <ShoppingBag aria-hidden="true" />
-      </Button>
+      <CartPopover />
       <Popover>
         <PopoverTrigger asChild>
           <Button
