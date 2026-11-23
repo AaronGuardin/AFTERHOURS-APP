@@ -5,14 +5,12 @@ import heroBackground from "@/assets/images/heroBackground.png";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
-const steps = [
-  "Build your profile and share your style.",
-  "Add beats with clear file and license details.",
-  "Connect with artists looking for a sound like yours.",
-];
+const steps = ["step1", "step2", "step3"];
 
 export function SellPage() {
+  const { t } = useTranslation();
   return (
     <main>
       <Section
@@ -31,21 +29,20 @@ export function SellPage() {
         <Container width="wide">
           <div className="max-w-3xl py-20 sm:py-28">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-highlight">
-              For independent producers
+              {t("sell.eyebrow")}
             </p>
             <h1 className="mt-4 text-5xl font-semibold leading-tight tracking-tight sm:text-6xl">
-              Your sound deserves a stage.
+              {t("sell.title")}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              Prepare to share your beats with artists. Seller profiles and
-              uploads are not connected in this frontend demo yet.
+              {t("sell.description")}
             </p>
             <Button
               asChild
               className="mt-7 rounded-xl bg-gradient-to-r from-brand-accent to-brand-highlight px-5 font-semibold text-white hover:brightness-110"
             >
               <Link to="/sign-up">
-                Create an account <ArrowRight aria-hidden="true" />
+                {t("auth.createAccount")} <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
           </div>
@@ -57,10 +54,10 @@ export function SellPage() {
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-highlight">
-                How it works
+                {t("sell.howItWorks")}
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-                A clear path from beat to buyer.
+                {t("sell.stepsTitle")}
               </h2>
             </div>
             <ol className="space-y-4">
@@ -73,13 +70,13 @@ export function SellPage() {
                     {index + 1}
                   </span>
                   <div>
-                    <p className="font-medium">{step}</p>
+                    <p className="font-medium">{t(`sell.${step}`)}</p>
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
                       <Check
                         aria-hidden="true"
                         className="size-3.5 text-brand-highlight"
                       />{" "}
-                      Demo flow preview
+                      {t("sell.demoFlow")}
                     </p>
                   </div>
                 </li>

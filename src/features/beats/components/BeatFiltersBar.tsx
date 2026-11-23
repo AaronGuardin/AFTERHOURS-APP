@@ -1,4 +1,5 @@
 import { Search, SlidersHorizontal } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,6 +11,7 @@ import {
 
 import type { BeatFilters, BeatSort } from "../types/beat-filters.types";
 import type { BeatLicense } from "../types/beat.types";
+import { catalogTermKey } from "@/i18n/catalog-term";
 
 type BeatFiltersBarProps = {
   query: string;
@@ -37,6 +39,7 @@ export function BeatFiltersBar({
   onFiltersChange,
   onReset,
 }: BeatFiltersBarProps) {
+  const { t } = useTranslation();
   function updateNumber(
     key: "bpmMin" | "bpmMax" | "priceMin" | "priceMax",
     value: string,
@@ -48,9 +51,7 @@ export function BeatFiltersBar({
     <div className="space-y-3">
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(260px,1fr)_160px_160px_auto]">
         <label className="relative block sm:col-span-2 lg:col-span-1">
-          <span className="sr-only">
-            Search beats, producers, genres, or moods
-          </span>
+          <span className="sr-only">{t("common.searchDescription")}</span>
           <Search
             aria-hidden="true"
             className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
@@ -59,19 +60,19 @@ export function BeatFiltersBar({
             type="search"
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
-            placeholder="Search beats, producers, moods..."
+            placeholder={t("common.searchPlaceholder")}
             className="h-10 rounded-xl border-border/80 bg-card pl-10"
           />
         </label>
 
         <label>
-          <span className="sr-only">Filter by genre</span>
+          <span className="sr-only">{t("filters.filterByGenre")}</span>
           <select
             className={`${selectClassName} w-full`}
             value={filters.genre}
             onChange={(event) => onFiltersChange({ genre: event.target.value })}
           >
-            <option value="">All genres</option>
+            <option value="">{t("filters.allGenres")}</option>
             {genres.map((genre) => (
               <option key={genre} value={genre}>
                 {genre}
@@ -81,16 +82,16 @@ export function BeatFiltersBar({
         </label>
 
         <label>
-          <span className="sr-only">Filter by mood</span>
+          <span className="sr-only">{t("filters.filterByMood")}</span>
           <select
             className={`${selectClassName} w-full`}
             value={filters.mood}
             onChange={(event) => onFiltersChange({ mood: event.target.value })}
           >
-            <option value="">All moods</option>
+            <option value="">{t("filters.allMoods")}</option>
             {moods.map((mood) => (
               <option key={mood} value={mood}>
-                {mood}
+                {t(catalogTermKey(mood), { defaultValue: mood })}
               </option>
             ))}
           </select>
@@ -102,11 +103,13 @@ export function BeatFiltersBar({
               type="button"
               variant="outline"
               className="h-10 w-full justify-between rounded-xl border-border/80 bg-card sm:col-span-2 lg:col-span-1"
-              aria-label={`More filters${activeFilterCount ? `, ${activeFilterCount} active` : ""}`}
+              aria-label={t("filters.moreFilters", {
+                count: activeFilterCount,
+              })}
             >
               <span className="inline-flex items-center gap-2">
                 <SlidersHorizontal aria-hidden="true" className="size-4" />
-                All filters
+                {t("filters.allFilters")}
               </span>
               {activeFilterCount > 0 && (
                 <span className="grid size-5 place-items-center rounded-full bg-primary text-xs text-primary-foreground">
@@ -121,9 +124,11 @@ export function BeatFiltersBar({
           >
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-sm font-semibold">Refine your search</h2>
+                <h2 className="text-sm font-semibold">
+                  {t("filters.refineSearch")}
+                </h2>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Narrow beats by tempo, key, price, or license.
+                  {t("filters.refineDescription")}
                 </p>
               </div>
               {activeFilterCount > 0 && (
@@ -133,7 +138,7 @@ export function BeatFiltersBar({
                   size="sm"
                   onClick={onReset}
                 >
-                  Clear
+                  {t("common.clear")}
                 </Button>
               )}
             </div>
@@ -141,16 +146,16 @@ export function BeatFiltersBar({
             <div className="space-y-4">
               <div>
                 <p className="mb-2 text-xs font-medium text-muted-foreground">
-                  BPM range
+                  {t("filters.bpmRange")}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <label>
-                    <span className="sr-only">Minimum BPM</span>
+                    <span className="sr-only">{t("filters.minimumBpm")}</span>
                     <Input
                       type="number"
                       min="1"
                       max="300"
-                      placeholder="Min"
+                      placeholder={t("filters.minimum")}
                       value={filters.bpmMin ?? ""}
                       onChange={(event) =>
                         updateNumber("bpmMin", event.target.value)
@@ -159,12 +164,12 @@ export function BeatFiltersBar({
                     />
                   </label>
                   <label>
-                    <span className="sr-only">Maximum BPM</span>
+                    <span className="sr-only">{t("filters.maximumBpm")}</span>
                     <Input
                       type="number"
                       min="1"
                       max="300"
-                      placeholder="Max"
+                      placeholder={t("filters.maximum")}
                       value={filters.bpmMax ?? ""}
                       onChange={(event) =>
                         updateNumber("bpmMax", event.target.value)
@@ -177,15 +182,15 @@ export function BeatFiltersBar({
 
               <div>
                 <p className="mb-2 text-xs font-medium text-muted-foreground">
-                  Price range (USD)
+                  {t("filters.priceRange")}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <label>
-                    <span className="sr-only">Minimum price</span>
+                    <span className="sr-only">{t("filters.minimumPrice")}</span>
                     <Input
                       type="number"
                       min="0"
-                      placeholder="Min"
+                      placeholder={t("filters.minimum")}
                       value={filters.priceMin ?? ""}
                       onChange={(event) =>
                         updateNumber("priceMin", event.target.value)
@@ -194,11 +199,11 @@ export function BeatFiltersBar({
                     />
                   </label>
                   <label>
-                    <span className="sr-only">Maximum price</span>
+                    <span className="sr-only">{t("filters.maximumPrice")}</span>
                     <Input
                       type="number"
                       min="0"
-                      placeholder="Max"
+                      placeholder={t("filters.maximum")}
                       value={filters.priceMax ?? ""}
                       onChange={(event) =>
                         updateNumber("priceMax", event.target.value)
@@ -211,7 +216,7 @@ export function BeatFiltersBar({
 
               <label className="block">
                 <span className="mb-2 block text-xs font-medium text-muted-foreground">
-                  Musical key
+                  {t("filters.musicalKey")}
                 </span>
                 <select
                   className={`${selectClassName} w-full`}
@@ -220,10 +225,12 @@ export function BeatFiltersBar({
                     onFiltersChange({ key: event.target.value })
                   }
                 >
-                  <option value="">Any key</option>
+                  <option value="">{t("filters.anyKey")}</option>
                   {keys.map((musicalKey) => (
                     <option key={musicalKey} value={musicalKey}>
-                      {musicalKey}
+                      {t(catalogTermKey(musicalKey), {
+                        defaultValue: musicalKey,
+                      })}
                     </option>
                   ))}
                 </select>
@@ -231,7 +238,7 @@ export function BeatFiltersBar({
 
               <label className="block">
                 <span className="mb-2 block text-xs font-medium text-muted-foreground">
-                  License includes
+                  {t("filters.licenseIncludes")}
                 </span>
                 <select
                   className={`${selectClassName} w-full`}
@@ -242,16 +249,16 @@ export function BeatFiltersBar({
                     })
                   }
                 >
-                  <option value="">Any license</option>
-                  <option value="mp3">MP3</option>
-                  <option value="wav">WAV</option>
-                  <option value="trackout">Trackout</option>
+                  <option value="">{t("filters.anyLicense")}</option>
+                  <option value="mp3">{t("formats.mp3")}</option>
+                  <option value="wav">{t("formats.wav")}</option>
+                  <option value="trackout">{t("filters.trackout")}</option>
                 </select>
               </label>
 
               <label className="block">
                 <span className="mb-2 block text-xs font-medium text-muted-foreground">
-                  Sort by
+                  {t("filters.sortBy")}
                 </span>
                 <select
                   className={`${selectClassName} w-full`}
@@ -260,10 +267,12 @@ export function BeatFiltersBar({
                     onFiltersChange({ sort: event.target.value as BeatSort })
                   }
                 >
-                  <option value="popular">Most popular</option>
-                  <option value="newest">Newest</option>
-                  <option value="price-asc">Price: low to high</option>
-                  <option value="price-desc">Price: high to low</option>
+                  <option value="popular">{t("filters.mostPopular")}</option>
+                  <option value="newest">{t("filters.newest")}</option>
+                  <option value="price-asc">{t("filters.priceLowHigh")}</option>
+                  <option value="price-desc">
+                    {t("filters.priceHighLow")}
+                  </option>
                 </select>
               </label>
             </div>

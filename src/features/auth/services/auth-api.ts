@@ -31,10 +31,6 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
 }
 
 export function getAuthErrorMessage(error: unknown) {
-  if (axios.isAxiosError<{ error?: string }>(error)) {
-    return (
-      error.response?.data?.error ?? "Could not connect to the account service."
-    );
-  }
-  return "Something went wrong. Please try again.";
+  if (axios.isAxiosError(error)) return "auth.accountServiceError";
+  return "common.somethingWentWrong";
 }

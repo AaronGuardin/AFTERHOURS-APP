@@ -1,21 +1,22 @@
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
+import { persistLanguage, type Language } from "@/i18n";
 
 export function LanguageSwitcher() {
-  const { i18n } = useTranslation();
-  const activeLanguage = i18n.resolvedLanguage ?? i18n.language;
+  const { i18n, t } = useTranslation();
+  const activeLanguage = (i18n.resolvedLanguage ?? i18n.language).split("-")[0];
 
-  function changeLanguage(language: "en" | "my") {
+  function changeLanguage(language: Language) {
+    persistLanguage(language);
     void i18n.changeLanguage(language);
-    localStorage.setItem("language", language);
   }
 
   return (
     <div
       className="flex items-center rounded-lg border border-border/70 bg-card/70 p-0.5"
       role="group"
-      aria-label="Choose language"
+      aria-label={t("preferences.chooseLanguage")}
     >
       <Button
         type="button"
@@ -25,7 +26,7 @@ export function LanguageSwitcher() {
         aria-pressed={activeLanguage === "en"}
         onClick={() => changeLanguage("en")}
       >
-        EN
+        {t("languages.en")}
       </Button>
 
       <Button
@@ -36,7 +37,7 @@ export function LanguageSwitcher() {
         aria-pressed={activeLanguage === "my"}
         onClick={() => changeLanguage("my")}
       >
-        မြန်မာ
+        {t("languages.my")}
       </Button>
     </div>
   );

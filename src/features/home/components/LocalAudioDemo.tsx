@@ -1,4 +1,5 @@
 import { Music2, Play } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { useAudioStore } from "@/features/audio/store/audio.store";
@@ -7,11 +8,12 @@ import type { AudioTrack } from "@/features/audio/types/audio.types";
 const demoTrack: AudioTrack = {
   id: "demo-cursed-meadow",
   title: "အချစ်လေးဘယ်ရောက်",
-  artist: "Cursed Meadow · Local demo",
+  artist: "Cursed Meadow",
   audioUrl: "/audio/demo-preview.mp3",
 };
 
 export function LocalAudioDemo() {
+  const { t } = useTranslation();
   const activeTrack = useAudioStore((state) => state.activeTrack);
   const loadTrack = useAudioStore((state) => state.loadTrack);
 
@@ -26,18 +28,18 @@ export function LocalAudioDemo() {
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-highlight">
-            Local audio demo
+            {t("home.localAudioDemo")}
           </p>
           <h2 className="mt-1 truncate font-semibold">{demoTrack.title}</h2>
           <p className="mt-0.5 truncate text-xs text-muted-foreground">
-            {demoTrack.artist}
+            {t("home.localDemoBy", { producer: demoTrack.artist })}
           </p>
         </div>
         <Button
           type="button"
           size="icon"
           className="size-10 shrink-0 rounded-full bg-brand-accent text-white hover:bg-brand-accent/85"
-          aria-label="Load local audio demo in the player"
+          aria-label={t("home.loadDemoPlayer")}
           onClick={() => loadTrack(demoTrack)}
         >
           <Play aria-hidden="true" className="fill-current" />
@@ -45,7 +47,7 @@ export function LocalAudioDemo() {
       </div>
       {activeTrack?.id === demoTrack.id && (
         <p className="mt-3 border-t border-border/70 pt-2 text-xs text-muted-foreground">
-          Loaded in the global player below.
+          {t("home.loadedInPlayer")}
         </p>
       )}
     </aside>

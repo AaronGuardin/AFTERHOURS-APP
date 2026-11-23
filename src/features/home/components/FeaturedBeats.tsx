@@ -6,8 +6,11 @@ import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { useBeats } from "@/features/beats/hooks/use-beats";
+import { useTranslation } from "react-i18next";
+import { catalogTermKey } from "@/i18n/catalog-term";
 
 export function FeaturedBeats() {
+  const { t } = useTranslation();
   const { data, isPending, isError } = useBeats({ sort: "popular", limit: 4 });
   const featuredBeats = data?.beats ?? [];
 
@@ -17,16 +20,16 @@ export function FeaturedBeats() {
         <div className="mb-7 flex items-end justify-between gap-4 sm:mb-9">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-highlight">
-              The AFTERHOURS edit
+              {t("home.featuredEyebrow")}
             </p>
             <h2
               id="featured-heading"
               className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl"
             >
-              Heavy rotation.
+              {t("home.featuredTitle")}
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              A few sounds worth spending time with.
+              {t("home.featuredDescription")}
             </p>
           </div>
           <Button
@@ -35,20 +38,20 @@ export function FeaturedBeats() {
             className="hidden text-brand-accent sm:inline-flex"
           >
             <Link to="/beats">
-              Explore all beats <ArrowUpRight aria-hidden="true" />
+              {t("home.exploreAllBeats")} <ArrowUpRight aria-hidden="true" />
             </Link>
           </Button>
         </div>
 
         {isPending ? (
-          <LoadingState label="Loading featured beats…" />
+          <LoadingState label={t("home.loadingFeatured")} />
         ) : isError ? (
           <p className="text-sm text-muted-foreground" role="status">
-            Featured beats are temporarily unavailable.
+            {t("home.featuredUnavailable")}
           </p>
         ) : featuredBeats.length === 0 ? (
           <p className="text-sm text-muted-foreground" role="status">
-            No beats have been published yet.
+            {t("home.noPublishedBeats")}
           </p>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
@@ -56,7 +59,10 @@ export function FeaturedBeats() {
               <Link
                 key={beat.id}
                 to={`/beats/${beat.id}`}
-                aria-label={`Explore ${beat.title} by ${beat.producer}`}
+                aria-label={t("home.exploreBeatBy", {
+                  title: beat.title,
+                  producer: beat.producer,
+                })}
                 className="group overflow-hidden rounded-2xl border border-border/70 bg-card transition duration-200 hover:-translate-y-1 hover:border-brand-accent/50 hover:shadow-xl hover:shadow-brand-accent/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 <div className="relative aspect-square overflow-hidden">
@@ -87,8 +93,9 @@ export function FeaturedBeats() {
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-3 text-xs">
                     <span className="text-muted-foreground">
-                      {beat.bpm} BPM <span aria-hidden="true">·</span>{" "}
-                      {beat.key}
+                      {beat.bpm} {t("formats.bpm")}{" "}
+                      <span aria-hidden="true">·</span>{" "}
+                      {t(catalogTermKey(beat.key), { defaultValue: beat.key })}
                     </span>
                     <span className="font-semibold text-brand-highlight">
                       ${beat.price}
@@ -105,7 +112,7 @@ export function FeaturedBeats() {
           variant="outline"
           className="mt-5 w-full rounded-xl sm:hidden"
         >
-          <Link to="/beats">Explore all beats</Link>
+          <Link to="/beats">{t("home.exploreAllBeats")}</Link>
         </Button>
       </Container>
     </Section>

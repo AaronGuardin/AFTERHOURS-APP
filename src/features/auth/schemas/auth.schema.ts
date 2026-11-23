@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const signInSchema = z.object({
-  email: z.email().trim().toLowerCase(),
-  password: z.string().min(1, "Enter your password."),
+  email: z.email({ error: "validation.invalidEmail" }).trim().toLowerCase(),
+  password: z.string().min(1, "validation.enterPassword"),
 });
 
 export type SignInValues = z.infer<typeof signInSchema>;
@@ -11,13 +11,13 @@ export const signUpSchema = z.object({
   username: z
     .string()
     .trim()
-    .min(3, "Use at least 3 characters.")
-    .max(30, "Use 30 characters or fewer."),
-  email: z.email().trim().toLowerCase(),
+    .min(3, "validation.usernameMin")
+    .max(30, "validation.usernameMax"),
+  email: z.email({ error: "validation.invalidEmail" }).trim().toLowerCase(),
   password: z
     .string()
-    .min(12, "Use at least 12 characters.")
-    .max(128, "Use 128 characters or fewer."),
+    .min(12, "validation.passwordMin")
+    .max(128, "validation.passwordMax"),
 });
 
 export type SignUpValues = z.infer<typeof signUpSchema>;

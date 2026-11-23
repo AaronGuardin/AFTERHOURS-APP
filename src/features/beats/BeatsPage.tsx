@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import { Container } from "@/components/layout/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -12,6 +13,7 @@ import type { BeatFilters } from "./types/beat-filters.types";
 import { defaultBeatFilters } from "./utils/filter-beats";
 
 export function BeatsPage() {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
   const [filters, setFilters] = useState<BeatFilters>(defaultBeatFilters);
@@ -96,16 +98,16 @@ export function BeatsPage() {
         <Container width="wide">
           <header className="mb-8 sm:mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-highlight">
-              Find your sound
+              {t("beats.eyebrow")}
             </p>
             <h1
               id="beats-heading"
               className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl"
             >
-              Find your frequency.
+              {t("beats.title")}
             </h1>
             <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-              Search independent beats and narrow down the sound that fits.
+              {t("beats.description")}
             </p>
           </header>
 
@@ -125,7 +127,7 @@ export function BeatsPage() {
             <div
               className="flex items-center gap-6"
               role="group"
-              aria-label="Sort beats"
+              aria-label={t("beats.sort")}
             >
               <Button
                 type="button"
@@ -134,7 +136,7 @@ export function BeatsPage() {
                 aria-pressed={filters.sort === "popular"}
                 onClick={() => updateFilters({ sort: "popular" })}
               >
-                Trending
+                {t("beats.trending")}
               </Button>
               <Button
                 type="button"
@@ -143,7 +145,7 @@ export function BeatsPage() {
                 aria-pressed={filters.sort === "newest"}
                 onClick={() => updateFilters({ sort: "newest" })}
               >
-                New arrivals
+                {t("beats.newArrivals")}
               </Button>
             </div>
             <p
@@ -151,23 +153,26 @@ export function BeatsPage() {
               aria-live="polite"
             >
               {isPending
-                ? "Loading beats…"
-                : `Showing ${visibleBeats.length} of ${filteredBeats.length} beats`}
+                ? t("beats.loading")
+                : t("beats.showingCount", {
+                    shown: visibleBeats.length,
+                    total: filteredBeats.length,
+                  })}
             </p>
           </div>
 
           <div className="mt-2">
             {isError ? (
               <EmptyState
-                title="We couldn’t load the beats"
-                description="Please try again."
+                title={t("beats.loadError")}
+                description={t("common.tryAgain")}
                 action={
                   <Button
                     type="button"
                     variant="outline"
                     onClick={() => void refetch()}
                   >
-                    Try again
+                    {t("common.tryAgain")}
                   </Button>
                 }
               />
@@ -176,21 +181,21 @@ export function BeatsPage() {
                 className="grid min-h-48 place-items-center text-sm text-muted-foreground"
                 role="status"
               >
-                Loading beats…
+                {t("beats.loading")}
               </div>
             ) : visibleBeats.length > 0 ? (
               <BeatsList beats={visibleBeats} />
             ) : (
               <EmptyState
-                title="No beats match your search"
-                description="Try changing your search or clearing a few filters."
+                title={t("beats.noMatches")}
+                description={t("beats.noMatchesDescription")}
                 action={
                   <Button
                     type="button"
                     variant="outline"
                     onClick={resetFilters}
                   >
-                    Clear search and filters
+                    {t("beats.clearSearchFilters")}
                   </Button>
                 }
               />
@@ -205,7 +210,7 @@ export function BeatsPage() {
                 className="min-w-44 rounded-xl"
                 onClick={() => setVisibleCount((count) => count + 6)}
               >
-                Load more beats
+                {t("beats.loadMore")}
                 <span aria-hidden="true">↓</span>
               </Button>
             </div>

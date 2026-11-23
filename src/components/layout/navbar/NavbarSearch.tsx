@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
 import { useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +15,7 @@ export function NavbarSearch() {
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,8 +37,8 @@ export function NavbarSearch() {
             variant="ghost"
             size="icon"
             className="lg:hidden"
-            aria-label="Open beat search"
-            title="Search beats"
+            aria-label={t("common.openBeatSearch")}
+            title={t("common.searchBeats")}
           >
             <Search aria-hidden="true" />
           </Button>
@@ -45,9 +47,13 @@ export function NavbarSearch() {
           align="end"
           className="w-[min(24rem,calc(100vw-2rem))] p-3 lg:hidden"
         >
-          <form role="search" aria-label="Search beats" onSubmit={submitSearch}>
+          <form
+            role="search"
+            aria-label={t("common.searchBeats")}
+            onSubmit={submitSearch}
+          >
             <label className="sr-only" htmlFor="navbar-search-mobile">
-              Search beats, producers, moods, or genres
+              {t("common.searchDescription")}
             </label>
             <div className="flex items-center gap-2">
               <Input
@@ -56,14 +62,14 @@ export function NavbarSearch() {
                 autoFocus
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search beats, producers..."
+                placeholder={t("common.searchShortPlaceholder")}
                 className="h-10 rounded-xl border-border/80 bg-card"
               />
               <Button
                 type="submit"
                 size="icon"
                 className="size-10 rounded-xl"
-                aria-label="Search"
+                aria-label={t("common.search")}
               >
                 <Search aria-hidden="true" />
               </Button>
@@ -74,12 +80,12 @@ export function NavbarSearch() {
 
       <form
         role="search"
-        aria-label="Search beats"
+        aria-label={t("common.searchBeats")}
         onSubmit={submitSearch}
         className="relative hidden w-full max-w-2xl lg:mx-auto lg:block"
       >
         <label className="sr-only" htmlFor="navbar-search-desktop">
-          Search beats, producers, moods, or genres
+          {t("common.searchDescription")}
         </label>
         <Search
           aria-hidden="true"
@@ -90,7 +96,7 @@ export function NavbarSearch() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search beats, producers, moods..."
+          placeholder={t("common.searchPlaceholder")}
           className="h-11 rounded-full border-border/70 bg-muted/35 pr-24 pl-11 text-sm shadow-none transition-colors placeholder:text-muted-foreground/80 hover:bg-muted/55 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-ring/20"
         />
         <Button
@@ -99,7 +105,7 @@ export function NavbarSearch() {
           size="sm"
           className="absolute top-1/2 right-1.5 h-8 -translate-y-1/2 rounded-full px-3 text-xs font-medium"
         >
-          Search
+          {t("common.search")}
         </Button>
       </form>
     </div>

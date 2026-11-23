@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Menu } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
+import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -16,6 +18,7 @@ import { NavbarLinks } from "./NavbarLinks";
 
 export function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useTranslation();
 
   function closeMenu() {
     setIsOpen(false);
@@ -29,7 +32,9 @@ export function MobileMenu() {
           variant="ghost"
           size="icon"
           className="md:hidden"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={t(
+            isOpen ? "common.closeNavigation" : "common.openNavigation",
+          )}
         >
           <Menu aria-hidden="true" />
         </Button>
@@ -40,7 +45,9 @@ export function MobileMenu() {
           <SheetTitle className="text-lg font-semibold tracking-tight">
             AFTERHOURS
           </SheetTitle>
-          <SheetDescription>Find a beat and make it yours.</SheetDescription>
+          <SheetDescription>
+            {t("common.mobileMenuDescription")}
+          </SheetDescription>
         </SheetHeader>
 
         <div className="flex-1">
@@ -48,6 +55,10 @@ export function MobileMenu() {
         </div>
 
         <div className="border-t border-border/70 pt-4">
+          <div className="mb-3 flex items-center justify-between gap-3 px-3">
+            <span className="text-sm">{t("preferences.language")}</span>
+            <LanguageSwitcher />
+          </div>
           <NavbarActions placement="menu" onNavigate={closeMenu} />
         </div>
       </SheetContent>

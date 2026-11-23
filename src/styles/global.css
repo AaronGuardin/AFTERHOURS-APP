@@ -136,3 +136,43 @@
     @apply font-sans;
   }
 }
+
+html[lang="my"] {
+  font-family: "Noto Sans Myanmar", "Myanmar Text", "Padauk", sans-serif;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+html[lang="my"]
+  :where(
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    a,
+    button,
+    label,
+    li,
+    span,
+    small,
+    strong,
+    b,
+    em,
+    blockquote,
+    input,
+    textarea,
+    option
+  ) {
+  line-height: 1.5 !important;
+}
+
+html[lang="my"] :where(.font-bold, .font-extrabold, .font-black, strong, b) {
+  font-weight: 500 !important;
+}
+
+html[lang="my"] :where(.font-semibold, .font-medium) {
+  font-weight: 450 !important;
+}

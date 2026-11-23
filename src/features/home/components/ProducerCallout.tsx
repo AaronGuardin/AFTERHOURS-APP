@@ -5,8 +5,10 @@ import heroBackground from "@/assets/images/heroBackground.png";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 export function ProducerCallout() {
+  const { t } = useTranslation();
   return (
     <Section
       id="producers"
@@ -30,24 +32,24 @@ export function ProducerCallout() {
               <AudioLines aria-hidden="true" className="size-5" />
             </div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-highlight">
-              For the producers
+              {t("home.producersEyebrow")}
             </p>
             <h2
               id="producer-heading"
               className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"
             >
-              You make the sound.
-              <span className="block">We make the connection.</span>
+              {t("home.producerHeadline")}
+              <span className="block">{t("home.producerHeadlineAccent")}</span>
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground sm:text-base">
-              Share your work with artists looking for their next sound.
+              {t("home.producerDescription")}
             </p>
             <Button
               asChild
               className="mt-6 rounded-xl bg-gradient-to-r from-brand-accent to-brand-highlight px-5 font-semibold text-white hover:brightness-110"
             >
               <Link to="/sell">
-                Start selling beats <ArrowUpRight aria-hidden="true" />
+                {t("nav.startSellingBeats")} <ArrowUpRight aria-hidden="true" />
               </Link>
             </Button>
           </div>

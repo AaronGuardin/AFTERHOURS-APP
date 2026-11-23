@@ -1,6 +1,7 @@
 import { ArrowUpRight, Settings2 } from "lucide-react";
 import { Link } from "react-router";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
@@ -25,14 +26,15 @@ export function NavbarActions({
 }: NavbarActionsProps) {
   const { data: user } = useCurrentUser();
   const signOut = useSignOut();
+  const { t } = useTranslation();
 
   async function handleSignOut() {
     try {
       await signOut.mutateAsync();
-      toast.success("You’re signed out.");
+      toast.success(t("auth.signedOut"));
       onNavigate?.();
     } catch (error) {
-      toast.error(getAuthErrorMessage(error));
+      toast.error(t(getAuthErrorMessage(error)));
     }
   }
 
@@ -42,7 +44,7 @@ export function NavbarActions({
         {user ? (
           <>
             <p className="px-3 py-2 text-sm text-muted-foreground">
-              Signed in as{" "}
+              {t("auth.signedInAs")}{" "}
               <span className="font-medium text-foreground">
                 {user.username}
               </span>
@@ -52,26 +54,26 @@ export function NavbarActions({
               onClick={() => void handleSignOut()}
               disabled={signOut.isPending}
             >
-              Sign out
+              {t("auth.signOut")}
             </Button>
           </>
         ) : (
           <>
             <Button asChild variant="outline">
               <Link to="/sign-up" onClick={onNavigate}>
-                Sign up
+                {t("common.signup")}
               </Link>
             </Button>
             <Button asChild variant="outline">
               <Link to="/sign-in" onClick={onNavigate}>
-                Sign in
+                {t("common.login")}
               </Link>
             </Button>
           </>
         )}
         <Button asChild>
           <Link to="/sell" onClick={onNavigate}>
-            Start selling beats <ArrowUpRight aria-hidden="true" />
+            {t("nav.startSellingBeats")} <ArrowUpRight aria-hidden="true" />
           </Link>
         </Button>
         <CartPopover placement="menu" onNavigate={onNavigate} />
@@ -94,7 +96,7 @@ export function NavbarActions({
             onClick={() => void handleSignOut()}
             disabled={signOut.isPending}
           >
-            Sign out
+            {t("auth.signOut")}
           </Button>
         </>
       ) : (
@@ -105,7 +107,7 @@ export function NavbarActions({
             size="sm"
             className="hidden px-2 md:inline-flex"
           >
-            <Link to="/sign-up">Sign up</Link>
+            <Link to="/sign-up">{t("common.signup")}</Link>
           </Button>
           <Button
             asChild
@@ -113,7 +115,7 @@ export function NavbarActions({
             size="sm"
             className="hidden px-2 md:inline-flex"
           >
-            <Link to="/sign-in">Sign in</Link>
+            <Link to="/sign-in">{t("common.login")}</Link>
           </Button>
         </>
       )}
@@ -122,7 +124,7 @@ export function NavbarActions({
         className="hidden rounded-xl bg-gradient-to-r from-brand-accent to-brand-highlight px-4 font-semibold text-white shadow-sm shadow-brand-accent/20 hover:brightness-110 lg:inline-flex"
       >
         <Link to="/sell">
-          Start selling <ArrowUpRight aria-hidden="true" />
+          {t("nav.startSelling")} <ArrowUpRight aria-hidden="true" />
         </Link>
       </Button>
 
@@ -133,25 +135,25 @@ export function NavbarActions({
             type="button"
             variant="ghost"
             size="icon"
-            aria-label="Settings and preferences"
-            title="Settings and preferences"
+            aria-label={t("preferences.settings")}
+            title={t("preferences.settings")}
           >
             <Settings2 aria-hidden="true" />
           </Button>
         </PopoverTrigger>
         <PopoverContent align="end" className="w-72">
           <div className="mb-4">
-            <p className="text-sm font-semibold">Preferences</p>
+            <p className="text-sm font-semibold">{t("preferences.title")}</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Set your language and appearance.
+              {t("preferences.description")}
             </p>
           </div>
           <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-            <span className="text-sm">Language</span>
+            <span className="text-sm">{t("preferences.language")}</span>
             <LanguageSwitcher />
           </div>
           <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3">
-            <span className="text-sm">Theme</span>
+            <span className="text-sm">{t("preferences.theme")}</span>
             <ThemeToggle />
           </div>
         </PopoverContent>

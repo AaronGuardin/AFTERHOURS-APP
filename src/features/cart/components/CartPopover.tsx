@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { ShoppingBag, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -22,15 +23,14 @@ export function CartPopover({
   placement = "header",
   onNavigate,
 }: CartPopoverProps) {
+  const { t } = useTranslation();
   const items = useCartStore((state) => state.items);
   const removeItem = useCartStore((state) => state.removeItem);
   const clearCart = useCartStore((state) => state.clearCart);
   const subtotal = selectCartSubtotal(items);
 
   function handleCheckout() {
-    toast.info(
-      "Checkout will be available when the marketplace backend is ready.",
-    );
+    toast.info(t("cart.checkoutUnavailableBackend"));
   }
 
   return (
@@ -41,11 +41,11 @@ export function CartPopover({
             type="button"
             variant="outline"
             className="w-full justify-between"
-            aria-label={`Open cart, ${items.length} ${items.length === 1 ? "item" : "items"}`}
+            aria-label={t("cart.openCartCount", { count: items.length })}
           >
             <span className="inline-flex items-center gap-2">
               <ShoppingBag aria-hidden="true" />
-              Cart
+              {t("nav.cart")}
             </span>
             <span className="rounded-full bg-secondary px-2 py-0.5 text-xs tabular-nums">
               {items.length}
@@ -57,8 +57,8 @@ export function CartPopover({
             variant="ghost"
             size="icon"
             className="relative hidden md:inline-flex"
-            aria-label={`Cart, ${items.length} ${items.length === 1 ? "item" : "items"}`}
-            title="Cart"
+            aria-label={t("cart.cartCount", { count: items.length })}
+            title={t("nav.cart")}
           >
             <ShoppingBag aria-hidden="true" />
             {items.length > 0 && (
@@ -76,14 +76,14 @@ export function CartPopover({
       >
         <div className="flex items-start justify-between gap-4 border-b border-border/70 p-4">
           <div>
-            <h2 className="font-semibold">Your cart</h2>
+            <h2 className="font-semibold">{t("cart.yourCart")}</h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              {items.length} {items.length === 1 ? "beat" : "beats"} · Demo cart
+              {t("cart.beatCountDemo", { count: items.length })}
             </p>
           </div>
           {items.length > 0 && (
             <Button type="button" variant="ghost" size="sm" onClick={clearCart}>
-              Clear cart
+              {t("cart.clearCart")}
             </Button>
           )}
         </div>
@@ -94,9 +94,9 @@ export function CartPopover({
               aria-hidden="true"
               className="mx-auto size-6 text-muted-foreground"
             />
-            <p className="mt-3 text-sm font-medium">Your cart is empty</p>
+            <p className="mt-3 text-sm font-medium">{t("cart.emptyTitle")}</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Add a beat from the catalog to see it here.
+              {t("cart.emptyDescription")}
             </p>
             <Button
               asChild
@@ -105,7 +105,7 @@ export function CartPopover({
               className="mt-4 rounded-lg"
             >
               <Link to="/beats" onClick={onNavigate}>
-                Browse beats
+                {t("common.browseBeats")}
               </Link>
             </Button>
           </div>
@@ -122,7 +122,10 @@ export function CartPopover({
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{item.title}</p>
                     <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                      {item.producer} · {item.license.toUpperCase()} lease
+                      {item.producer} ·{" "}
+                      {t("cart.licenseLease", {
+                        license: item.license.toUpperCase(),
+                      })}
                     </p>
                     <p className="mt-1 text-xs font-semibold text-brand-highlight">
                       ${item.price.toFixed(2)}
@@ -132,7 +135,7 @@ export function CartPopover({
                     type="button"
                     variant="ghost"
                     size="icon-sm"
-                    aria-label={`Remove ${item.title} from cart`}
+                    aria-label={t("cart.removeItem", { title: item.title })}
                     onClick={() => removeItem(item.id)}
                   >
                     <Trash2 aria-hidden="true" />
@@ -143,7 +146,9 @@ export function CartPopover({
 
             <div className="border-t border-border/70 p-4">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Subtotal</span>
+                <span className="text-muted-foreground">
+                  {t("cart.subtotal")}
+                </span>
                 <span className="font-semibold tabular-nums">
                   ${subtotal.toFixed(2)}
                 </span>
@@ -153,15 +158,15 @@ export function CartPopover({
                 className="mt-3 w-full"
                 onClick={handleCheckout}
               >
-                Checkout
+                {t("cart.checkout")}
               </Button>
               <Button asChild variant="link" size="sm" className="mt-1 w-full">
                 <Link to="/cart" onClick={onNavigate}>
-                  Open full cart
+                  {t("cart.openFullCart")}
                 </Link>
               </Button>
               <p className="mt-2 text-center text-[11px] text-muted-foreground">
-                Checkout is not connected in this demo.
+                {t("cart.checkoutDemoDisclaimer")}
               </p>
             </div>
           </>

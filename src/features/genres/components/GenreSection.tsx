@@ -8,6 +8,7 @@ import card4 from "@/assets/images/card4.png";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { mockBeats } from "@/features/beats/data/mock-beats";
+import { useTranslation } from "react-i18next";
 
 const genres = [
   { name: "Trap", artwork: card2 },
@@ -19,6 +20,7 @@ const genres = [
 ];
 
 export function GenreSection() {
+  const { t } = useTranslation();
   return (
     <Section
       spacing="spacious"
@@ -28,16 +30,16 @@ export function GenreSection() {
       <Container width="wide">
         <div className="mb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-highlight">
-            Explore by feel
+            {t("genres.eyebrow")}
           </p>
           <h2
             id="genres-heading"
             className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl"
           >
-            Different genres. Same feeling.
+            {t("genres.title")}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Follow the sound that feels like you.
+            {t("genres.description")}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-6">
@@ -63,7 +65,7 @@ export function GenreSection() {
                   <div>
                     <h3 className="text-lg font-semibold sm:text-xl">{name}</h3>
                     <p className="mt-1 text-xs text-foreground/75">
-                      {count} {count === 1 ? "beat" : "beats"} in this demo
+                      {t("genres.beatsInDemo", { count })}
                     </p>
                   </div>
                   <ArrowUpRight

@@ -68,9 +68,7 @@ export class AudioEngine {
       paused: this.audio.paused,
       ended: this.audio.ended,
       ready: this.audio.readyState >= 1,
-      error: this.audio.error
-        ? `Audio playback error (${this.audio.error.code})`
-        : null,
+      error: this.audio.error ? String(this.audio.error.code) : null,
     });
   }
 

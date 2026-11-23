@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,7 @@ function SheetContent({
   children,
   ...props
 }: SheetContentProps) {
+  const { t } = useTranslation();
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
@@ -57,7 +59,7 @@ function SheetContent({
               variant="ghost"
               size="icon"
               className="absolute right-4 top-4 size-9 rounded-full text-muted-foreground"
-              aria-label="Close"
+              aria-label={t("common.close")}
             >
               <X aria-hidden="true" />
             </Button>

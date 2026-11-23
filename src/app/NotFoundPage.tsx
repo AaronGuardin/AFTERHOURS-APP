@@ -1,10 +1,12 @@
 import { Link } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
 
 export function NotFoundPage() {
+  const { t } = useTranslation();
   return (
     <main>
       <Section spacing="spacious">
@@ -14,13 +16,13 @@ export function NotFoundPage() {
               404
             </p>
             <h1 className="mt-3 text-3xl font-semibold">
-              This page is off the beat.
+              {t("ui.notFoundTitle")}
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              The page may have moved or is not part of this demo.
+              {t("ui.notFoundDescription")}
             </p>
             <Button asChild className="mt-6 rounded-xl">
-              <Link to="/">Return home</Link>
+              <Link to="/">{t("ui.returnHome")}</Link>
             </Button>
           </div>
         </Container>

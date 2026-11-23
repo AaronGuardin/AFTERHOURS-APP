@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +12,7 @@ import { getAuthErrorMessage } from "../services/auth-api";
 import { useSignUp } from "../hooks/use-auth";
 
 export function SignUpForm() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const signUp = useSignUp();
   const {
@@ -22,10 +24,10 @@ export function SignUpForm() {
   async function onSubmit(data: SignUpValues) {
     try {
       await signUp.mutateAsync(data);
-      toast.success("Your AFTERHOURS account is ready.");
+      toast.success(t("auth.accountReady"));
       navigate("/");
     } catch (error) {
-      toast.error(getAuthErrorMessage(error));
+      toast.error(t(getAuthErrorMessage(error)));
     }
   }
 
@@ -33,7 +35,7 @@ export function SignUpForm() {
     <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
       <div className="space-y-2">
         <label htmlFor="signup-username" className="text-sm font-medium">
-          Username
+          {t("auth.username")}
         </label>
         <Input
           id="signup-username"
@@ -44,13 +46,13 @@ export function SignUpForm() {
         />
         {errors.username && (
           <p className="text-sm text-destructive" role="alert">
-            {errors.username.message}
+            {t(errors.username.message ?? "")}
           </p>
         )}
       </div>
       <div className="space-y-2">
         <label htmlFor="signup-email" className="text-sm font-medium">
-          Email
+          {t("auth.email")}
         </label>
         <Input
           id="signup-email"
@@ -62,13 +64,13 @@ export function SignUpForm() {
         />
         {errors.email && (
           <p className="text-sm text-destructive" role="alert">
-            {errors.email.message}
+            {t(errors.email.message ?? "")}
           </p>
         )}
       </div>
       <div className="space-y-2">
         <label htmlFor="signup-password" className="text-sm font-medium">
-          Password
+          {t("auth.password")}
         </label>
         <Input
           id="signup-password"
@@ -80,7 +82,7 @@ export function SignUpForm() {
         />
         {errors.password && (
           <p className="text-sm text-destructive" role="alert">
-            {errors.password.message}
+            {t(errors.password.message ?? "")}
           </p>
         )}
       </div>
@@ -89,7 +91,7 @@ export function SignUpForm() {
         className="w-full rounded-xl"
         disabled={isSubmitting || signUp.isPending}
       >
-        Create account
+        {t("auth.createAccount")}
       </Button>
     </form>
   );

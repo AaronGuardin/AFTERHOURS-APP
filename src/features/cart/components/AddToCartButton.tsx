@@ -1,5 +1,6 @@
 import { ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import type { Beat } from "@/features/beats/types/beat.types";
@@ -10,17 +11,18 @@ type AddToCartButtonProps = {
 };
 
 export function AddToCartButton({ beat }: AddToCartButtonProps) {
+  const { t } = useTranslation();
   const addBeat = useCartStore((state) => state.addBeat);
 
   function handleAddToCart() {
     const result = addBeat(beat);
 
     if (result === "added") {
-      toast.success(`${beat.title} added to cart.`);
+      toast.success(t("cart.addedToCart", { title: beat.title }));
     } else if (result === "already-added") {
-      toast.info(`${beat.title} is already in your cart.`);
+      toast.info(t("cart.alreadyInCart", { title: beat.title }));
     } else {
-      toast.info("The MP3 license is not available for this beat.");
+      toast.info(t("cart.mp3Unavailable"));
     }
   }
 
@@ -30,7 +32,10 @@ export function AddToCartButton({ beat }: AddToCartButtonProps) {
       size="sm"
       variant="secondary"
       className="rounded-lg px-2.5 text-brand-highlight sm:px-3"
-      aria-label={`Add ${beat.title} to cart for $${beat.price}`}
+      aria-label={t("cart.addForPrice", {
+        title: beat.title,
+        price: beat.price,
+      })}
       onClick={handleAddToCart}
     >
       <ShoppingCart aria-hidden="true" />

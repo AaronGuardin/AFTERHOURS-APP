@@ -1,4 +1,5 @@
 import { Music2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { useAudioStore } from "../store/audio.store";
@@ -12,6 +13,7 @@ function formatTime(seconds: number): string {
 }
 
 export function GlobalAudioPlayer() {
+  const { t } = useTranslation();
   const track = useAudioStore((state) => state.activeTrack);
   const snapshot = useAudioStore((state) => state.snapshot);
   const status = useAudioStore((state) => state.status);
@@ -28,11 +30,15 @@ export function GlobalAudioPlayer() {
   const progress = snapshot.duration
     ? Math.min((snapshot.currentTime / snapshot.duration) * 100, 100)
     : 0;
-  const statusMessage = playbackError ?? snapshot.error;
+  const statusMessage = playbackError
+    ? t(playbackError)
+    : snapshot.error
+      ? t("audio.playbackError", { code: snapshot.error })
+      : null;
 
   return (
     <aside
-      aria-label="Audio player"
+      aria-label={t("audio.player")}
       className="fixed inset-x-3 bottom-3 z-40 rounded-2xl border border-white/10 bg-[color-mix(in_oklch,var(--card),black_12%)]/95 p-3 text-card-foreground shadow-[0_16px_48px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:inset-x-5 sm:bottom-5 sm:p-3.5 lg:left-1/2 lg:right-auto lg:w-[min(820px,calc(100vw-3rem))] lg:-translate-x-1/2"
     >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2.5 lg:grid-cols-[minmax(180px,0.9fr)_minmax(220px,1.2fr)_auto] lg:gap-x-6">
@@ -58,7 +64,9 @@ export function GlobalAudioPlayer() {
               aria-live="polite"
             >
               {statusMessage ??
-                (status === "loading" ? "Loading preview…" : track.artist)}
+                (status === "loading"
+                  ? t("audio.loadingPreview")
+                  : track.artist)}
             </p>
           </div>
         </div>
@@ -70,7 +78,9 @@ export function GlobalAudioPlayer() {
             size="icon-lg"
             className="size-10 rounded-full shadow-md shadow-primary/20 sm:size-11"
             onClick={() => void togglePlayback()}
-            aria-label={`${isPlaying ? "Pause" : "Play"} ${track.title}`}
+            aria-label={t(isPlaying ? "audio.pauseTrack" : "audio.playTrack", {
+              title: track.title,
+            })}
             aria-pressed={isPlaying}
           >
             {isPlaying ? (
@@ -90,7 +100,7 @@ export function GlobalAudioPlayer() {
             value={Math.min(snapshot.currentTime, snapshot.duration || 1)}
             onChange={(event) => seekTo(Number(event.currentTarget.value))}
             disabled={!snapshot.ready || snapshot.duration <= 0}
-            aria-label="Seek audio"
+            aria-label={t("audio.seek")}
             style={{
               background: `linear-gradient(to right, var(--color-brand-highlight) 0%, var(--color-brand-accent) ${progress}%, color-mix(in oklch, var(--muted-foreground), transparent 70%) ${progress}%, color-mix(in oklch, var(--muted-foreground), transparent 70%) 100%)`,
             }}
@@ -106,7 +116,7 @@ export function GlobalAudioPlayer() {
               variant="ghost"
               size="icon-sm"
               onClick={toggleMuted}
-              aria-label={snapshot.muted ? "Unmute audio" : "Mute audio"}
+              aria-label={t(snapshot.muted ? "audio.unmute" : "audio.mute")}
               aria-pressed={snapshot.muted}
             >
               {snapshot.muted || snapshot.volume === 0 ? (
@@ -122,7 +132,7 @@ export function GlobalAudioPlayer() {
               step={0.01}
               value={snapshot.volume}
               onChange={(event) => setVolume(Number(event.currentTarget.value))}
-              aria-label="Volume"
+              aria-label={t("audio.volume")}
               className="h-1 w-16 cursor-pointer accent-primary"
             />
           </div>
@@ -132,7 +142,7 @@ export function GlobalAudioPlayer() {
             variant="ghost"
             size="icon-sm"
             onClick={clearTrack}
-            aria-label="Close audio player"
+            aria-label={t("audio.closePlayer")}
             className="text-muted-foreground"
           >
             <X aria-hidden="true" />

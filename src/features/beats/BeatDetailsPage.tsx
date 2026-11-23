@@ -1,5 +1,7 @@
 import { ArrowLeft, Music2 } from "lucide-react";
 import { Link, useParams } from "react-router";
+import { useTranslation } from "react-i18next";
+import { catalogTermKey } from "@/i18n/catalog-term";
 
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
@@ -12,6 +14,7 @@ import { AddToCartButton } from "@/features/cart/components/AddToCartButton";
 import { useBeat } from "./hooks/use-beat";
 
 export function BeatDetailsPage() {
+  const { t } = useTranslation();
   const { beatId } = useParams();
   const { data: beat, isPending, isError, refetch } = useBeat(beatId);
 
@@ -20,7 +23,7 @@ export function BeatDetailsPage() {
       <main>
         <Section>
           <Container width="narrow">
-            <LoadingState label="Loading beat…" />
+            <LoadingState label={t("beatDetails.loading")} />
           </Container>
         </Section>
       </main>
@@ -33,8 +36,8 @@ export function BeatDetailsPage() {
         <Section>
           <Container width="narrow">
             <ErrorState
-              title="We couldn’t load this beat"
-              description="Check your connection to the marketplace API and try again."
+              title={t("beatDetails.loadError")}
+              description={t("beatDetails.loadErrorDescription")}
               onRetry={() => void refetch()}
             />
           </Container>
@@ -49,11 +52,11 @@ export function BeatDetailsPage() {
         <Section>
           <Container width="narrow">
             <EmptyState
-              title="Beat not found"
-              description="This beat is not in the current demo catalog."
+              title={t("beatDetails.notFound")}
+              description={t("beatDetails.notFoundDescription")}
               action={
                 <Button asChild variant="outline">
-                  <Link to="/beats">Browse beats</Link>
+                  <Link to="/beats">{t("common.browseBeats")}</Link>
                 </Button>
               }
             />
@@ -69,32 +72,36 @@ export function BeatDetailsPage() {
         <Container width="wide">
           <Button asChild variant="ghost" className="mb-6 -ml-3">
             <Link to="/beats">
-              <ArrowLeft aria-hidden="true" /> Back to beats
+              <ArrowLeft aria-hidden="true" /> {t("beatDetails.backToBeats")}
             </Link>
           </Button>
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.9fr)] lg:gap-12">
             <img
               src={beat.artwork}
-              alt={`Artwork for ${beat.title}`}
+              alt={t("beatDetails.artworkAlt", { title: beat.title })}
               className="aspect-square w-full rounded-3xl object-cover"
             />
             <div className="lg:py-6">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-highlight">
-                {beat.genre} · {beat.mood}
+                {beat.genre} ·{" "}
+                {t(catalogTermKey(beat.mood), { defaultValue: beat.mood })}
               </p>
               <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
                 {beat.title}
               </h1>
               <p className="mt-2 text-lg text-muted-foreground">
-                Produced by {beat.producer}
+                {t("beatDetails.producedBy")} {beat.producer}
               </p>
 
               <div className="mt-7 grid grid-cols-2 gap-3">
                 {[
-                  ["Tempo", `${beat.bpm} BPM`],
-                  ["Key", beat.key],
-                  ["Duration", beat.duration],
-                  ["Mood", beat.mood],
+                  [t("beatDetails.tempo"), `${beat.bpm} ${t("formats.bpm")}`],
+                  [
+                    t("beatDetails.key"),
+                    t(catalogTermKey(beat.key), { defaultValue: beat.key }),
+                  ],
+                  [t("beatDetails.duration"), beat.duration],
+                  [t("beatDetails.mood"), beat.mood],
                 ].map(([label, value]) => (
                   <div
                     key={label}
@@ -113,7 +120,7 @@ export function BeatDetailsPage() {
                 <AddToCartButton beat={beat} />
               </div>
               <p className="mt-3 text-xs text-muted-foreground">
-                Demo listing. MP3 lease availability and terms are illustrative.
+                {t("beatDetails.demoListing")}
               </p>
 
               <div className="mt-8 rounded-2xl border border-border/70 bg-card/40 p-4">
@@ -122,11 +129,10 @@ export function BeatDetailsPage() {
                     aria-hidden="true"
                     className="size-4 text-brand-accent"
                   />
-                  Preview note
+                  {t("beatDetails.previewNote")}
                 </div>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  This sample listing does not have its own audio preview file
-                  yet.
+                  {t("beatDetails.previewDescription")}
                 </p>
               </div>
             </div>

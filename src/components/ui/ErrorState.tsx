@@ -1,4 +1,5 @@
 import { CircleAlert } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "./button";
 
@@ -11,23 +12,26 @@ type ErrorStateProps = {
 };
 
 export function ErrorState({
-  title = "Something went wrong",
+  title,
   description,
   onRetry,
-  retryLabel = "Try again",
+  retryLabel,
   className = "",
 }: ErrorStateProps) {
+  const { t } = useTranslation();
   return (
     <div
       className={`flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl border border-destructive/30 bg-card px-6 py-8 text-center ${className}`}
       role="alert"
     >
       <CircleAlert className="size-6 text-destructive" aria-hidden="true" />
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <h2 className="text-lg font-semibold">
+        {title ?? t("common.somethingWentWrong")}
+      </h2>
       <p className="max-w-prose text-sm text-muted-foreground">{description}</p>
       {onRetry ? (
         <Button type="button" variant="outline" onClick={onRetry}>
-          {retryLabel}
+          {retryLabel ?? t("common.tryAgain")}
         </Button>
       ) : null}
     </div>

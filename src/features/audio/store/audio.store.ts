@@ -83,12 +83,11 @@ export const useAudioStore = create<AudioStore>((set, get) => {
 
     try {
       await getEngine().play();
-    } catch (error) {
+    } catch {
       // A track change or pause can reject an in-flight play request intentionally.
       if (requestId !== playRequestId) return;
 
-      const message =
-        error instanceof Error ? error.message : "Audio playback failed";
+      const message = "audio.playbackFailed";
       set((state) => ({
         playbackError: message,
         status: getPlaybackStatus(state.snapshot, state.activeTrack, message),
